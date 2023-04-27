@@ -1,45 +1,27 @@
-# Material UI - Next.js example
+# Quidnut Images
 
 ## How to use
 
-Download the example [or clone the repo](https://github.com/mui/material-ui):
-
-<!-- #default-branch-switch -->
+Download the source from GitHub and fetch the npm modules:
 
 ```sh
-curl https://codeload.github.com/mui/material-ui/tar.gz/master | tar -xz --strip=2  material-ui-master/examples/material-next
-cd material-next
-```
-
-Install it and run:
-
-```sh
+git clone https://github.com/nk9/quidnut-images.git
 npm install
 npm run dev
 ```
 
-or:
+To use the thumbnail script I have written, you will need to install [ImageMagick](https://imagemagick.org/script/download.php). Then you can run the script via `just`:
 
-<!-- #default-branch-switch -->
+```
+npx just
+```
 
-[![Edit on StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/mui/material-ui/tree/master/examples/material-next)
+If you have another way to make thumbnails, that's cool too.
 
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/mui/material-ui/tree/master/examples/material-next)
+## To do
 
-## The idea behind the example
-
-The project uses [Next.js](https://github.com/vercel/next.js), which is a framework for server-rendered React apps.
-It includes `@mui/material` and its peer dependencies, including [Emotion](https://emotion.sh/docs/introduction), the default style engine in Material UI v5.
-If you prefer, you can [use styled-components instead](https://mui.com/material-ui/guides/interoperability/#styled-components).
-
-## The Link component
-
-The [example folder](https://github.com/mui/material-ui/tree/HEAD/examples/material-next-ts) provides an adapter for the use of [Next.js's Link component](https://nextjs.org/docs/api-reference/next/link) with MUI.
-More information [in the documentation](https://mui.com/material-ui/guides/routing/#next-js).
-
-## What's next?
-
-<!-- #default-branch-switch -->
-
-You now have a working example project.
-You can head back to the documentation, continuing browsing it from the [templates](https://mui.com/material-ui/getting-started/templates/) section.
+1. Write the script which creates the JSON file from galleries
+2. Load the JSON file
+3. Create Next pages based on the JSON file, each of which has a gallery
+4. Upload images to S3
+5. Load the images from S3 instead of the git repo
