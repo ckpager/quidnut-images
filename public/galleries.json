@@ -1,0 +1,22 @@
+{
+    "galleries": [
+        {
+            "name": "China 2022",
+            "slug": "2022-china",
+            "photos": [
+                {
+                    "filename": "img1.jpg",
+                    "caption": "Hello world"
+                },
+                {
+                    "filename": "img2.jpg",
+                    "caption": "An ox"
+                },
+                {
+                    "filename": "img3.jpg",
+                    "caption": "Smiling person"
+                }
+            ]
+        }
+    ]
+}
