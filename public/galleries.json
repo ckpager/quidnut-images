@@ -3,18 +3,23 @@
         {
             "name": "China 2022",
             "slug": "2022-china",
+            "cover-filename": "img1.jpg",
             "photos": [
                 {
                     "filename": "img1.jpg",
-                    "caption": "Hello world"
+                    "caption": "Pretty horsies"
                 },
                 {
                     "filename": "img2.jpg",
-                    "caption": "An ox"
+                    "caption": "Arabesque"
                 },
                 {
                     "filename": "img3.jpg",
-                    "caption": "Smiling person"
+                    "caption": "Mount Fuji"
+                },
+                {
+                    "filename": "img4.jpg",
+                    "caption": "Cloudy peak"
                 }
             ]
         }

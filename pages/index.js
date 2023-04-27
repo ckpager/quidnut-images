@@ -17,7 +17,7 @@ import 'lightgallery/css/lg-thumbnail.css';
 import lgThumbnail from 'lightgallery/plugins/thumbnail';
 import lgZoom from 'lightgallery/plugins/zoom';
 
-export default function Gallery() {
+export default function Index() {
   const onInit = () => {
     console.log('lightGallery has been initialized');
   };
@@ -32,14 +32,17 @@ export default function Gallery() {
           speed={500}
           plugins={[lgThumbnail, lgZoom]}
         >
-          <Link href="2022-china/img1.jpg" color="secondary">
-            <img alt="img1" src="galleries/2022-china/img1-thumb.jpg" />
+          <Link href="galleries/2022-china/img1.jpg" color="secondary">
+            <img alt="Pretty horsies" src="galleries/2022-china/thumbs/img1.jpg" />
           </Link>
-          <Link href="2022-china/img2.jpg" color="secondary">
-            <img alt="img2" src="galleries/2022-china/img2-thumb.jpg" />
+          <Link href="galleries/2022-china/img2.jpg" color="secondary">
+            <img alt="Arabesques" src="galleries/2022-china/thumbs/img2.jpg" />
           </Link>
-          <Link href="2022-china/img3.jpg" color="secondary">
-            <img alt="img3" src="galleries/2022-china/img3-thumb.jpg" />
+          <Link href="galleries/2022-china/img3.jpg" color="secondary">
+            <img alt="Mount Fuji" src="galleries/2022-china/thumbs/img3.jpg" />
+          </Link>
+          <Link href="galleries/2022-china/img4.jpg" color="secondary">
+            <img alt="Cloudy peak" src="galleries/2022-china/thumbs/img4.jpg" />
           </Link>
         </LightGallery>
       </Box>
