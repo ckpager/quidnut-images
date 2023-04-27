@@ -10,10 +10,10 @@ npm install
 npm run dev
 ```
 
-To use the thumbnail script I have written, you will need to install [ImageMagick](https://imagemagick.org/script/download.php). Then you can run the script via `just`:
+To use the thumbnail script I have written, you will need to install [ImageMagick](https://imagemagick.org/script/download.php) and [`just`](https://just.systems/man/en/chapter_4.html). Then you can run the script from within the repository:
 
 ```
-npx just
+just
 ```
 
 If you have another way to make thumbnails, that's cool too.
