@@ -2,6 +2,7 @@ import * as React from 'react';
 import ProTip from '/src/ProTip';
 import Link from '/src/Link';
 import Image from 'next/image';
+import QImage from '/components/QImage';
 
 import {
   Box,
@@ -36,16 +37,16 @@ export default function Index() {
           plugins={[lgThumbnail, lgZoom]}
         >
           <Link href="galleries/2022-china/img1.jpg" color="secondary">
-            <Image height="250" width="250" alt="Pretty horsies" src="/galleries/2022-china/thumbs/img1.jpg" />
+            <QImage />
           </Link>
           <Link href="galleries/2022-china/img2.jpg" color="secondary">
-            <Image height="250" width="250" alt="This long corridor had incredible arabesque decoration on the arches and columns" src="/galleries/2022-china/thumbs/img2.jpg" />
+            <QImage />
           </Link>
           <Link href="galleries/2022-china/img3.jpg" color="secondary">
-            <Image height="250" width="250" alt="Mount Fuji" src="/galleries/2022-china/thumbs/img3.jpg" />
+            <QImage />
           </Link>
           <Link href="galleries/2022-china/img4.jpg" color="secondary">
-            <Image height="250" width="250" alt="Cloudy peak" src="/galleries/2022-china/thumbs/img4.jpg" />
+            <QImage />
           </Link>
         </LightGallery>
       </Box>
