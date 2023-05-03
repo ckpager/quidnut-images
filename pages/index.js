@@ -1,7 +1,6 @@
 import * as React from 'react';
 import ProTip from '/src/ProTip';
 import Link from '/src/Link';
-import Image from 'next/image';
 import QImage from '/components/QImage';
 
 import {

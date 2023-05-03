@@ -6,7 +6,7 @@ export default function QImage() {
             width="250"
             height="250"
             crop="thumb"
-            src="https://res.cloudinary.com/dmnsrd3je/image/upload/v1683130549/samples/animals/cat.jpg">
+            src="https://res.cloudinary.com/ckpager/image/upload/v1683130549/samples/animals/cat.jpg">
         </CldImage>
     )
 }
