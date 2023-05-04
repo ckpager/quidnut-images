@@ -5,8 +5,7 @@ export default function QImage() {
         <CldImage
             width="250"
             height="250"
-            crop="thumb"
-            src="https://res.cloudinary.com/ckpager/image/upload/v1683130549/samples/animals/cat.jpg">
+            src="https://res.cloudinary.com/ckpager/image/upload/v1683130549/samples/animals/reindeer.jpg">
         </CldImage>
     )
 }
