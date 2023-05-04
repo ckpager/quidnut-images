@@ -15,15 +15,15 @@ import LightGallery from 'lightgallery/react';
 import 'lightgallery/scss/lightgallery.scss';
 import 'lightgallery/scss/lg-zoom.scss';
 import 'lightgallery/css/lg-thumbnail.css';
-import "lightgallery/css/lg-autoplay.css"
-import "lightgallery/css/lg-fullscreen.css"
+import "lightgallery/css/lg-autoplay.css";
+import "lightgallery/css/lg-fullscreen.css";
+
 
 // import plugins if you need
 import lgThumbnail from 'lightgallery/plugins/thumbnail';
 import lgZoom from 'lightgallery/plugins/zoom';
 import lgAutoplay from 'lightgallery/plugins/autoplay';
 import lgFullscreen from 'lightgallery/plugins/fullscreen';
-
 
 export default function Index() {
   const onInit = () => {
