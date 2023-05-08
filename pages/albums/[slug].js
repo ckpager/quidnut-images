@@ -2,7 +2,8 @@ import * as React from 'react';
 import { v2 as cloudinary } from 'cloudinary'
 
 import Link from '/src/Link';
-import QImageThumb from '/components/QImageThumb';
+// import QImageThumb from '/components/QImageThumb';
+import QImage from '/components/QImage';
 
 import {
 	Box,
@@ -35,11 +36,7 @@ export default function Album({ slug, info, images }) {
 	console.log("images is:", images)
 	var items = []
 	for (let image of images) {
-		items.push(
-			<Link href={image.secure_url} color="secondary" key={image.asset_id}>
-				<QImageThumb info={image} />
-			</Link>
-		)
+		items.push(<QImage info={image} />)
 	}
 
 	return (
@@ -55,6 +52,7 @@ export default function Album({ slug, info, images }) {
 				<LightGallery
 					onInit={onInit}
 					plugins={[lgThumbnail, lgZoom, lgAutoplay, lgFullscreen]}
+					alignThumbnails="middle"
 					speed={500}
 					mode={'lg-fade'}
 					slideShowInterval={3000}
@@ -93,7 +91,8 @@ export async function getStaticProps({ params }) {
 	let images = await cloudinary.api.resources({
 		type: 'upload',
 		resource_type: 'image',
-		prefix: `albums/${params.slug}`
+		prefix: `albums/${params.slug}`,
+		max_results: 500
 	}).then(resp => resp.resources)
 	console.log("images fetched");
 
@@ -101,7 +100,8 @@ export async function getStaticProps({ params }) {
 	let info_url = await cloudinary.api.resources({
 		type: 'upload',
 		resource_type: 'raw',
-		prefix: `albums/${params.slug}`
+		prefix: `albums/${params.slug}`,
+		max_results: 1
 	}).then(resp => resp.resources[0].secure_url)
 	console.log(`JSON ${info_url}`)
 

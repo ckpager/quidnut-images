@@ -10,6 +10,7 @@
     "post-update": "echo \"codesandbox preview only, need an update\" && yarn upgrade --latest"
   },
   "dependencies": {
+    "@cloudinary/react": "^1.11.2",
     "@emotion/cache": "latest",
     "@emotion/react": "latest",
     "@emotion/server": "latest",
@@ -23,6 +24,7 @@
     "prop-types": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-grid-gallery": "^1.0.0",
     "sass": "^1.62.1"
   },
   "devDependencies": {
