@@ -2,7 +2,6 @@ import * as React from 'react';
 import { v2 as cloudinary } from 'cloudinary'
 
 import Link from '/src/Link';
-// import QImageThumb from '/components/QImageThumb';
 import QImage from '/components/QImage';
 
 import {
@@ -11,22 +10,7 @@ import {
 	Typography
 } from "@mui/material";
 
-import LightGallery from 'lightgallery/react';
 import { Gallery } from "react-grid-gallery";
-
-// import styles
-import 'lightgallery/scss/lightgallery.scss';
-import 'lightgallery/scss/lg-zoom.scss';
-import 'lightgallery/css/lg-thumbnail.css';
-import "lightgallery/css/lg-autoplay.css";
-import "lightgallery/css/lg-fullscreen.css";
-
-// import plugins if you need
-import lgThumbnail from 'lightgallery/plugins/thumbnail';
-import lgZoom from 'lightgallery/plugins/zoom';
-import lgAutoplay from 'lightgallery/plugins/autoplay';
-import lgFullscreen from 'lightgallery/plugins/fullscreen';
-
 
 import Lightbox from "yet-another-react-lightbox";
 import Captions from "yet-another-react-lightbox/plugins/captions";
@@ -36,10 +20,6 @@ import "yet-another-react-lightbox/plugins/captions.css";
 export default function Album({ slug, info, images }) {
 	const [index, setIndex] = React.useState(-1);
 	const captionsRef = React.useRef(null);
-
-	const onInit = () => {
-		console.log('lightGallery has been initialized');
-	};
 
 	console.log("info is:", info)
 	console.log("images is:", images)
@@ -71,21 +51,6 @@ export default function Album({ slug, info, images }) {
 					{info.description}
 				</Typography>
 				<Gallery images={images} thumbnailImageComponent={QImage} enableImageSelection={false} onClick={handleClick} />
-				{/*				<LightGallery
-					onInit={onInit}
-					plugins={[lgThumbnail, lgZoom, lgAutoplay, lgFullscreen]}
-					alignThumbnails="middle"
-					speed={500}
-					mode={'lg-fade'}
-					slideShowInterval={3000}
-					hideControlOnEnd={'true'}
-					loop={'false'}
-					selectWithin="#ReactGridGallery"
-					selector=".image-link"
-				// selector="a"
-				// selector=".ReactGridGallery_title-viewport"
-				/>
-*/}				{/*</LightGallery>*/}
 				<Lightbox
 					plugins={[Captions]}
 					captions={{ ref: captionsRef, descriptionTextAlign: 'center' }}

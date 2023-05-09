@@ -18,7 +18,6 @@
     "@mui/icons-material": "latest",
     "@mui/material": "latest",
     "cloudinary": "^1.36.4",
-    "lightgallery": "^2.7.1",
     "next": "latest",
     "next-cloudinary": "^4.10.0",
     "prop-types": "latest",
