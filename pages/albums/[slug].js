@@ -12,6 +12,7 @@ import {
 } from "@mui/material";
 
 import LightGallery from 'lightgallery/react';
+import { Gallery } from "react-grid-gallery";
 
 // import styles
 import 'lightgallery/scss/lightgallery.scss';
@@ -27,7 +28,15 @@ import lgAutoplay from 'lightgallery/plugins/autoplay';
 import lgFullscreen from 'lightgallery/plugins/fullscreen';
 
 
+import Lightbox from "yet-another-react-lightbox";
+import Captions from "yet-another-react-lightbox/plugins/captions";
+import "yet-another-react-lightbox/styles.css";
+import "yet-another-react-lightbox/plugins/captions.css";
+
 export default function Album({ slug, info, images }) {
+	const [index, setIndex] = React.useState(-1);
+	const captionsRef = React.useRef(null);
+
 	const onInit = () => {
 		console.log('lightGallery has been initialized');
 	};
@@ -38,6 +47,18 @@ export default function Album({ slug, info, images }) {
 	for (let image of images) {
 		items.push(<QImage info={image} />)
 	}
+	// const imageList = images.map(({ width, height, secure_url }) => { return { src: secure_url, width, height } })
+	// console.log("*****", QImage, imageList)
+
+	const slides = images.map(({ secure_url, width, height }) => ({
+		src: secure_url,
+		width,
+		height,
+		description: "Here's the caption"
+	}));
+	console.log("*****", slides)
+
+	const handleClick = (index, item) => setIndex(index);
 
 	return (
 		<Container maxWidth="md">
@@ -49,7 +70,8 @@ export default function Album({ slug, info, images }) {
 				<Typography>
 					{info.description}
 				</Typography>
-				<LightGallery
+				<Gallery images={images} thumbnailImageComponent={QImage} enableImageSelection={false} onClick={handleClick} />
+				{/*				<LightGallery
 					onInit={onInit}
 					plugins={[lgThumbnail, lgZoom, lgAutoplay, lgFullscreen]}
 					alignThumbnails="middle"
@@ -58,12 +80,22 @@ export default function Album({ slug, info, images }) {
 					slideShowInterval={3000}
 					hideControlOnEnd={'true'}
 					loop={'false'}
-				>
-					{items}
-				</LightGallery>
+					selectWithin="#ReactGridGallery"
+					selector=".image-link"
+				// selector="a"
+				// selector=".ReactGridGallery_title-viewport"
+				/>
+*/}				{/*</LightGallery>*/}
+				<Lightbox
+					plugins={[Captions]}
+					captions={{ ref: captionsRef, descriptionTextAlign: 'center' }}
+					slides={slides}
+					open={index >= 0}
+					index={index}
+					close={() => setIndex(-1)}
+				/>
 			</Box>
 		</Container>
-
 	);
 }
 
@@ -106,7 +138,6 @@ export async function getStaticProps({ params }) {
 	console.log(`JSON ${info_url}`)
 
 	let info = await fetch(info_url).then(resp => resp.json())
-	console.log(info)
 
 	return {
 		props: {

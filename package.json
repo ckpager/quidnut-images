@@ -25,7 +25,8 @@
     "react": "latest",
     "react-dom": "latest",
     "react-grid-gallery": "^1.0.0",
-    "sass": "^1.62.1"
+    "sass": "^1.62.1",
+    "yet-another-react-lightbox": "^3.6.0"
   },
   "devDependencies": {
     "eslint": "latest",
