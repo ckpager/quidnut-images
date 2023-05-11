@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 
 export default function Index({ albums }) {
-  const items = albums.map(a => <li key={`${a.name}`}><Link href={`/${a.path}`}>{a.name}</Link></li>)
+  const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/${a.slug}`}>{a.display_name}</Link></li>)
 
   return (
     <Container maxWidth="sm">
@@ -35,7 +35,23 @@ export async function getStaticProps({ params }) {
     secure: true
   })
 
-  let albums = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+  var albums = []
+  let folders = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+
+  for (const folder of folders) {
+    // Fetch info.json
+    const expr = `public_id=albums/${folder.name.toLowerCase()}/info.json`
+    let info_url = await cloudinary.search
+      .expression(expr)
+      .max_results(1)
+      .execute()
+      .then(resp => resp.resources[0].secure_url)  
+
+    let info = await fetch(info_url).then(resp => resp.json())
+    albums.push({ "display_name": info.display_name, "slug": folder.name })
+  }
+
+  albums.sort((a, b) => a.slug < b.slug)
 
   return {
     props: {

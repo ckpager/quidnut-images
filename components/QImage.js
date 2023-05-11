@@ -9,9 +9,6 @@ const cld = new Cloudinary({
     cloud: {
         cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
     },
-    // url: {
-    //     secure: true // force https
-    // }
 });
 
 console.log(cld)

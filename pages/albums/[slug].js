@@ -101,7 +101,7 @@ export async function getStaticProps({ params }) {
 		.expression(expr)
 		.max_results(1)
 		.execute()
-		.then(resp =>resp.resources[0].secure_url)  
+		.then(resp => resp.resources[0].secure_url)  
 
 	console.log(`JSON ${info_url}`)
 
