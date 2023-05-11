@@ -85,21 +85,24 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
 	// 1. Fetch all images
-	let images = await cloudinary.api.resources({
-		type: 'upload',
-		resource_type: 'image',
-		prefix: `albums/${params.slug}`,
-		max_results: 500
-	}).then(resp => resp.resources)
-	console.log("images fetched");
+	let images = await cloudinary.search
+		.expression(`type=upload AND folder=albums/${params.slug} AND resource_type=image`)
+		.sort_by('filename', 'asc')
+		.max_results(500)
+		.execute()
+		.then(resp => resp.resources)
+
+	console.log(`images fetched: ${images.length}`);
 
 	// 2. Fetch info.json
-	let info_url = await cloudinary.api.resources({
-		type: 'upload',
-		resource_type: 'raw',
-		prefix: `albums/${params.slug}`,
-		max_results: 1
-	}).then(resp => resp.resources[0].secure_url)
+	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
+	console.log(expr)
+	let info_url = await cloudinary.search
+		.expression(expr)
+		.max_results(1)
+		.execute()
+		.then(resp =>resp.resources[0].secure_url)  
+
 	console.log(`JSON ${info_url}`)
 
 	let info = await fetch(info_url).then(resp => resp.json())
