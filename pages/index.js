@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 
 export default function Index({ albums }) {
-  const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/${a.slug}`}>{a.display_name}</Link></li>)
+  const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/albums/${a.slug}`}>{a.display_name}</Link></li>)
 
   return (
     <Container maxWidth="sm">
