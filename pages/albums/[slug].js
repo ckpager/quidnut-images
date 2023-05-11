@@ -30,11 +30,11 @@ export default function Album({ slug, info, images }) {
 	// const imageList = images.map(({ width, height, secure_url }) => { return { src: secure_url, width, height } })
 	// console.log("*****", QImage, imageList)
 
-	const slides = images.map(({ secure_url, width, height }) => ({
+	const slides = images.map(({ secure_url, width, height, filename }) => ({
 		src: secure_url,
 		width,
 		height,
-		description: "Here's the caption"
+		description: info.captions[filename + ".JPG"]
 	}));
 	console.log("*****", slides)
 
