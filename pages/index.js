@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { v2 as cloudinary } from 'cloudinary'
+import Head from 'next/head'
 
 import Link from '/src/Link';
 
@@ -13,16 +14,21 @@ export default function Index({ albums }) {
   const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/albums/${a.slug}`}>{a.display_name}</Link></li>)
 
   return (
-    <Container maxWidth="sm">
-      <Box sx={{ my: 8 }}>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Chet Is Going Places
-        </Typography>
-        <ul>
-          {items}
-        </ul>
-      </Box>
-    </Container>
+    <>
+      <Head>
+        <title>Quidnut Photos</title>
+      </Head>
+      <Container maxWidth="sm">
+        <Box sx={{ my: 8 }}>
+          <Typography variant="h4" component="h1" gutterBottom>
+            Chet Is Going Places
+          </Typography>
+          <ul>
+            {items}
+          </ul>
+        </Box>
+      </Container>
+    </>
   );
 }
 

@@ -13,7 +13,6 @@ const cld = new Cloudinary({
 
 console.log(cld)
 export default function QImage(props) {
-    console.log("props:", props)
     const { item } = props
 
     // const thumb = cld.image(info.public_id).resize(scale().width(200));

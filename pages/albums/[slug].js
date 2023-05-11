@@ -1,5 +1,7 @@
 import * as React from 'react';
 import { v2 as cloudinary } from 'cloudinary'
+import { useRouter } from 'next/router'
+import Head from 'next/head'
 
 import Link from '/src/Link';
 import QImage from '/components/QImage';
@@ -18,17 +20,34 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 
 export default function Album({ slug, info, images }) {
-	const [index, setIndex] = React.useState(-1);
+	const router = useRouter();
+	const photoNum = parseInt(router.asPath.split('#')[1] || '-1');
+
+	const [index, setIndex] = React.useState(photoNum);
 	const captionsRef = React.useRef(null);
 
-	console.log("info is:", info)
-	console.log("images is:", images)
-	var items = []
-	for (let image of images) {
-		items.push(<QImage info={image} />)
-	}
-	// const imageList = images.map(({ width, height, secure_url }) => { return { src: secure_url, width, height } })
-	// console.log("*****", QImage, imageList)
+	const handleThumbnailClick = (index, item) => setIndex(index)
+
+	//
+	// Show the index of the visible slide as a hash in the URL
+	// Use "replace" so the URL change doesn't get added to the history.
+	//
+	React.useEffect(() => {
+		const { asPath } = router
+		let [pathRoot, pathHash = ''] = asPath.split('#')
+
+		if (index == -1) {
+			router.replace({ pathname: pathRoot, hash: '' }, undefined, { shallow: true })
+		} else {
+			router.replace({ pathname: pathRoot, hash: `${index}` }, undefined, { shallow: true })
+		}
+	}, [index])
+
+
+	//
+	// Generate arrays to manage the thumbnail grid items and lightbox slides
+	//
+	var items = images.map((image) => <QImage info={image} />)
 
 	const slides = images.map(({ secure_url, width, height, filename }) => ({
 		src: secure_url,
@@ -36,31 +55,40 @@ export default function Album({ slug, info, images }) {
 		height,
 		description: info.captions[filename + ".JPG"]
 	}));
-	console.log("*****", slides)
 
-	const handleClick = (index, item) => setIndex(index);
 
 	return (
-		<Container maxWidth="md">
-			<Box sx={{ my: 8 }}>
-				<Link href="/">← Back</Link>	
-				<Typography variant="h4" component="h1" gutterBottom>
-					{info.display_name}
-				</Typography>
-				<Typography>
-					{info.description}
-				</Typography>
-				<Gallery images={images} thumbnailImageComponent={QImage} enableImageSelection={false} onClick={handleClick} />
-				<Lightbox
-					plugins={[Captions]}
-					captions={{ ref: captionsRef, descriptionTextAlign: 'center' }}
-					slides={slides}
-					open={index >= 0}
-					index={index}
-					close={() => setIndex(-1)}
-				/>
-			</Box>
-		</Container>
+		<>
+			<Head>
+				<title>{info.display_name} : Quidnut Photos</title>
+			</Head>
+			<Container maxWidth="md">
+				<Box sx={{ my: 8 }}>
+					<Link href="/">← Back</Link>	
+					<Typography variant="h4" component="h1" gutterBottom>
+						{info.display_name}
+					</Typography>
+					<Typography>
+						{info.description}
+					</Typography>
+					<Gallery
+						images={images}
+						thumbnailImageComponent={QImage}
+						enableImageSelection={false}
+						onClick={handleThumbnailClick}
+					/>
+					<Lightbox
+						plugins={[Captions]}
+						captions={{ ref: captionsRef, descriptionTextAlign: 'center' }}
+						slides={slides}
+						open={index >= 0}
+						index={index}
+						close={() => setIndex(-1)}
+						on={{ view: ({ index }) => setIndex(index) }}
+					/>
+				</Box>
+			</Container>
+		</>
 	);
 }
 
