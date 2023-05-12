@@ -35,11 +35,12 @@ export default function Album({ slug, info, images }) {
 	React.useEffect(() => {
 		const { asPath } = router
 		let [pathRoot, pathHash = ''] = asPath.split('#')
+		let options = { shallow: true, scroll: false }
 
 		if (index == -1) {
-			router.replace({ pathname: pathRoot, hash: '' }, undefined, { shallow: true })
+			router.replace({ pathname: pathRoot, hash: '' }, undefined, options)
 		} else {
-			router.replace({ pathname: pathRoot, hash: `${index}` }, undefined, { shallow: true })
+			router.replace({ pathname: pathRoot, hash: `${index}` }, undefined, options)
 		}
 	}, [index])
 
