@@ -79,6 +79,7 @@ export default function Album({ slug, info, images }) {
 						onClick={handleThumbnailClick}
 					/>
 					<Lightbox
+						controller={{ closeOnPullDown: true }}
 						plugins={[Captions]}
 						captions={{ ref: captionsRef, descriptionTextAlign: 'center' }}
 						slides={slides}
