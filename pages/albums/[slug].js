@@ -61,7 +61,7 @@ export default function Album({ slug, info, images }) {
 	return (
 		<>
 			<Head>
-				<title>{info.display_name} : Quidnut Photos</title>
+				<title>{`${info.display_name} : Quidnut Photos`}</title>
 			</Head>
 			<Container maxWidth="md">
 				<Box sx={{ my: 8 }}>
