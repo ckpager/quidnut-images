@@ -1,17 +1,17 @@
-import Link from '/src/Link';
+// import Link from '/src/Link';
 import { CldImage } from 'next-cloudinary';
 
-import { AdvancedImage } from '@cloudinary/react';
-import { Cloudinary } from '@cloudinary/url-gen';
-import { scale } from "@cloudinary/url-gen/actions/resize";
+// import { AdvancedImage } from '@cloudinary/react';
+// import { Cloudinary } from '@cloudinary/url-gen';
+// import { scale } from "@cloudinary/url-gen/actions/resize";
 
-const cld = new Cloudinary({
-    cloud: {
-        cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-    },
-});
+// const cld = new Cloudinary({
+//     cloud: {
+//         cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+//     },
+// });
 
-console.log(cld)
+// console.log(cld)
 export default function QImage(props) {
     const { item } = props
 
