@@ -1,28 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
+import { CldImage } from 'next-cloudinary';
+// import QImage from '/components/QImage';
 
-import exifr from 'exifr/dist/full.esm.mjs'
-
-import { Container, Box, Button, TextField, FormControl, Input, InputLabel, FormHelperText } from '@mui/material'
+import { Container, Box, Button, TextField, ImageList, ImageListItem, ImageListItemBar, IconButton } from '@mui/material'
+// import IconButton from '@mui/material/IconButton';
+import InfoIcon from '@mui/icons-material/Info';
 
 export default function Upload({ albums }) {
-    const [disabled, setDisabled] = useState(true);
+    const [images, setImages] = useState([]);
+    const addImage = (image) => {
+        setImages((prevImages) => [...prevImages, image]);
+    }
+
+    // Form fields
+    const [album, setAlbum] = useState("")
+    const [slug, setSlug] = useState("")
+    const [description, setDescription] = useState("")
+    const [coverPhoto, setCoverPhoto] = useState("")
+
     const cloudinaryRef = useRef();
     const widgetRef = useRef();
-
-    const prepareUploadParams = (cb, params) => {
-        params = [].concat(params);  //params can be a single object or an array of objects
-        console.log("prepareUploadParams:", cb, params)
-        // Promise.all(params.map((req) =>
-        //     makeAjaxRequest("https://mysite.example.com/prepare", req)
-        //         .then((response) => Object.assign({
-        //             signature: response.signature,
-        //             apiKey: response.api_key,
-        //         }, response.upload_params))
-        // ))
-        //     .then((results) =>
-        //         cb(results.length === 1 ? results[0] : results));
-    }
 
     useEffect(() => {
         cloudinaryRef.current = window.cloudinary;
@@ -30,9 +28,11 @@ export default function Upload({ albums }) {
             sources: ['local'],
             cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
             uploadPreset: "ml_default",
-            // prepareUploadParams: prepareUploadParams // TODO: Doesn't work yet
         }, (error, result) => {
-            console.log(result)
+            if (!error && result && result.event === "success") {
+                console.log("result", result, error)
+                addImage(result.info);
+            }
         })
     }, [])
 
@@ -51,25 +51,85 @@ export default function Upload({ albums }) {
                 </Head>
 
                 <Box mt={3}>
-                    <TextField variant='outlined' label="Album name" id="album-name" />
+                    <TextField
+                        variant='outlined'
+                        label="Album name"
+                        id="album-name"
+                        value={album}
+                        onChange={(e) => setAlbum(e.target.value)}
+                    />
                 </Box>
 
                 <Box mt={3}>
-                    <TextField variant='outlined' label="Folder slug" id="folder-slug" helperText="Cloudinary folder name and website album URL slug" />
+                    <TextField
+                        variant='outlined'
+                        label="Folder slug"
+                        id="folder-slug"
+                        helperText="Ex: yy-mm-country"
+                        value={slug}
+                        onChange={(e) => setSlug(e.target.value)}
+                    />
                 </Box>
 
                 <Box mt={3}>
-                    <TextField variant='outlined' multiline minRows={3} label="Album description" id="album-description" />
+                    <TextField
+                        variant='outlined'
+                        label="Cover photo"
+                        id="cover-photo"
+                        helperText="Ex: fBurma-003.jpg"
+                        value={coverPhoto}
+                        onChange={(e) => setCoverPhoto(e.target.value)}
+                    />
+                </Box>
+
+                <Box mt={3}>
+                    <TextField
+                        variant='outlined'
+                        multiline
+                        minRows={3}
+                        label="Album description"
+                        id="album-description"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
                 </Box>
 
 
                 <Box mt={3}>
-                    <Button variant='contained' onClick={() => openUploader('testing')}>
+                    <Button
+                        variant='contained'
+                        onClick={() => openUploader(slug)}
+                        disabled={album === "" || slug === "" || coverPhoto === ""}
+                    >
                         Upload
                     </Button>
                 </Box>
             </Box>
 
+            <ImageList sx={{ width: 500, height: 450 }}>
+                {images.map((item) => (
+                    <ImageListItem key={item.asset_id}>
+                        <CldImage
+                            height={100}
+                            width={100}
+                            crop="thumb"
+                            src={item.public_id}
+                            loading="lazy"
+                            alt="alt"
+                        />
+                        <ImageListItemBar
+                            subtitle={item.image_metadata && item.image_metadata.ImageDescription}
+                            actionIcon={
+                                <IconButton
+                                    sx={{ color: 'rgba(255, 255, 255, 0.54)' }}
+                                >
+                                    <InfoIcon />
+                                </IconButton>
+                            }
+                        />
+                    </ImageListItem>
+                ))}
+            </ImageList>
         </Container>
     )
 }
