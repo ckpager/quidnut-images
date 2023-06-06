@@ -6,6 +6,7 @@ import { CldImage } from 'next-cloudinary';
 import { Container, Box, Button, TextField, ImageList, ImageListItem, ImageListItemBar, IconButton } from '@mui/material'
 // import IconButton from '@mui/material/IconButton';
 import InfoIcon from '@mui/icons-material/Info';
+import path from 'path';
 
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
@@ -39,6 +40,21 @@ export default function Upload({ albums }) {
     const openUploader = (upload_folder) => {
         widgetRef.current.update({ folder: upload_folder })
         widgetRef.current.open()
+    }
+
+    const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
+        var captions = Object.fromEntries(images.map((i) => [path.basename(i.path), i.image_metadata.ImageDescription || ""]))
+        var info = {
+            'display_name': album,
+            'description': description,
+            'cover_photo': coverPhoto,
+            'captions': captions
+        }
+        console.log(info)
+
+        var buf = Buffer.from(JSON.stringify(info));
+        // debugger
+        // cloudinaryRef.current.upload(buf, { public_id: `albums/${slug}/info.json` })
     }
 
     return (
@@ -101,7 +117,18 @@ export default function Upload({ albums }) {
                         onClick={() => openUploader(slug)}
                         disabled={album === "" || slug === "" || coverPhoto === ""}
                     >
-                        Upload
+                        Upload images
+                    </Button>
+                </Box>
+
+
+                <Box mt={3}>
+                    <Button
+                        variant='contained'
+                        onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
+                        disabled={images.length === 0}
+                    >
+                        Upload info.json
                     </Button>
                 </Box>
             </Box>
