@@ -66,7 +66,7 @@ export default function Album({ slug, info, images }) {
 		src: secure_url,
 		width,
 		height,
-		description: info.captions[filename + ".JPG"]
+		description: (info.captions && info.captions[filename + ".JPG"]) ?? ""
 	}));
 
 
@@ -96,7 +96,7 @@ export default function Album({ slug, info, images }) {
 						captions={{ descriptionTextAlign: "start", ref: captionsRef, showToggle: true }}
 						slides={slides}
 						open={index >= 0}
-						carousel={{ finite: true, padding: "5px"}}
+						carousel={{ finite: true, padding: "5px" }}
 						index={index}
 						close={() => setIndex(-1)}
 						on={{ view: ({ index }) => setIndex(index) }}
