@@ -12,6 +12,6 @@
     width: var(--yarl__icon_size,25px);
 }
 .yarl__container .yarl__toolbar {
-    display: grid;
+    flex-direction: column-reverse;
     padding: 0;
 }
