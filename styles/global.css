@@ -1,3 +1,17 @@
-.yarl__icon {
-    background: red;
+.yarl__slide_current .yarl__slide_captions_container {
+    background: transparent;
+    padding: 6px;
+    line-height: 1.0;
+    position: absolute;
+    padding-top: 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.70), transparent);
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
+}
+.yarl__toolbar .yarl__icon {
+    height: var(--yarl__icon_size,25px);
+    width: var(--yarl__icon_size,25px);
+}
+.yarl__container .yarl__toolbar {
+    display: grid;
+    padding: 0;
 }
