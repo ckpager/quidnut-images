@@ -21,7 +21,7 @@ import "yet-another-react-lightbox/plugins/captions.css";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 import "yet-another-react-lightbox/plugins/counter.css";
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
-// import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
+import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 
@@ -33,7 +33,7 @@ export default function Album({ slug, info, images }) {
 	const [index, setIndex] = React.useState(photoNum);
 	const captionsRef = React.useRef(null);
 	const fullscreenRef = React.useRef(null);
-	// const slideshowRef = React.useRef(null);
+	const slideshowRef = React.useRef(null);
 	const zoomRef = React.useRef(null);
 
 	const handleThumbnailClick = (index, item) => setIndex(index)
@@ -92,7 +92,7 @@ export default function Album({ slug, info, images }) {
 					/>
 					<Lightbox
 						controller={{ closeOnPullDown: true }}
-						plugins={[Captions, Counter, Fullscreen, Zoom]}
+						plugins={[Captions, Counter, Fullscreen, Zoom, Slideshow]}
 						captions={{ descriptionTextAlign: "start", ref: captionsRef, showToggle: true }}
 						slides={slides}
 						open={index >= 0}
@@ -101,14 +101,14 @@ export default function Album({ slug, info, images }) {
 						close={() => setIndex(-1)}
 						on={{ view: ({ index }) => setIndex(index) }}
 
-						// slideshow={{ ref: slideshowRef }}
-						// on={{
-						// 	click: () => {
-						// 		(slideshowRef.current?.playing
-						// 			? slideshowRef.current?.pause
-						// 			: slideshowRef.current?.play)?.();
-						// 	},
-						// }}
+						slideshow={{ ref: slideshowRef }}
+						 on={{
+						 	click: () => {
+						 		(slideshowRef.current?.playing
+						 			? slideshowRef.current?.pause
+						 			: slideshowRef.current?.play)?.();
+						 	},
+						}}
 
 						zoom={{ ref: zoomRef }}
 						on={{
