@@ -38,12 +38,12 @@ export default function Upload({ albums }) {
     }, [])
 
     const openUploader = (upload_folder) => {
-        widgetRef.current.update({ folder: upload_folder })
+        widgetRef.current.update({ folder: `albums/${upload_folder}` })
         widgetRef.current.open()
     }
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
-        var captions = Object.fromEntries(images.map((i) => [path.basename(i.path), i.image_metadata.ImageDescription || ""]))
+        var captions = Object.fromEntries(images.map((i) => [path.basename(i.path), (i.image_metadata && i.image_metadata.ImageDescription) || ""]))
         var info = {
             'display_name': album,
             'description': description,
@@ -52,9 +52,13 @@ export default function Upload({ albums }) {
         }
         console.log(info)
 
-        var buf = Buffer.from(JSON.stringify(info));
-        // debugger
-        // cloudinaryRef.current.upload(buf, { public_id: `albums/${slug}/info.json` })
+        fetch(`/api/ada42d512aff714fcf996b299dc2c516/upload/${slug}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(info),
+        })
     }
 
     return (
