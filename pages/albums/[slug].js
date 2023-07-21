@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import Head from 'next/head'
 
 import Link from '/src/Link';
-import QImage from '/components/QImage';
+// import QImage from '/components/QImage';
 
 import {
 	Box,
@@ -12,11 +12,11 @@ import {
 	Typography
 } from "@mui/material";
 
-import { Gallery } from "react-grid-gallery";
+import PhotoAlbum from "react-photo-album";
 
 import Lightbox from "yet-another-react-lightbox";
-import Captions from "yet-another-react-lightbox/plugins/captions";
 import "yet-another-react-lightbox/styles.css";
+import Captions from "yet-another-react-lightbox/plugins/captions";
 import "yet-another-react-lightbox/plugins/captions.css";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 import "yet-another-react-lightbox/plugins/counter.css";
@@ -36,10 +36,6 @@ export default function Album({ slug, info, images }) {
 	const slideshowRef = React.useRef(null);
 	const zoomRef = React.useRef(null);
 
-	const handleThumbnailClick = (index, item) => setIndex(index)
-
-
-
 	//
 	// Show the index of the visible slide as a hash in the URL
 	// Use "replace" so the URL change doesn't get added to the history.
@@ -58,17 +54,14 @@ export default function Album({ slug, info, images }) {
 
 
 	//
-	// Generate arrays to manage the thumbnail grid items and lightbox slides
+	// Generate array of lightbox slides
 	//
-	var items = images.map((image) => <QImage info={image} />)
-
-	const slides = images.map(({ secure_url, width, height, filename }) => ({
-		src: secure_url,
+	const slides = images.map(({ src, width, height, filename }) => ({
+		src,
 		width,
 		height,
 		description: (info.captions && info.captions[filename + ".JPG"]) ?? ""
 	}));
-
 
 	return (
 		<>
@@ -84,11 +77,11 @@ export default function Album({ slug, info, images }) {
 					<Typography>
 						{info.description}
 					</Typography>
-					<Gallery
-						images={images}
-						thumbnailImageComponent={QImage}
-						enableImageSelection={false}
-						onClick={handleThumbnailClick}
+					<PhotoAlbum
+						layout="rows"
+						photos={images}
+						spacing={3}
+						onClick={({ index }) => setIndex(index)}
 					/>
 					<Lightbox
 						controller={{ closeOnPullDown: true }}
@@ -142,17 +135,41 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-	// 1. Fetch all images
-	let images = await cloudinary.search
+	// 1a. Fetch all images
+	let fetchedImages = await cloudinary.search
 		.expression(`type=upload AND folder=albums/${params.slug} AND resource_type=image`)
 		.sort_by('filename', 'asc')
 		.max_results(500)
 		.execute()
 		.then(resp => resp.resources)
 
-	console.log(`images fetched: ${images.length}`);
+	console.log(`images fetched: ${fetchedImages.length}`);
+	
+	// 2. Create photo gallery array with srcSet for responsive URLs
+	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200];
 
-	// 2. Fetch info.json
+	const cloudinaryLink = (public_id, width, height) => 
+		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
+
+	const images = fetchedImages.map((img) => ({
+		src: cloudinary.url(img.public_id),
+		width: img.width,
+		height: img.height,
+		filename: img.filename,
+		srcSet: breakpoints.map((breakpoint) => {
+			const height = Math.round((img.height / img.width) * breakpoint);
+			const dict = {
+				src: cloudinaryLink(img.public_id, breakpoint, height),
+				width: breakpoint,
+				height,
+			}
+			return dict
+		}),
+	}));
+	console.log("All images:", JSON.stringify(images, undefined, 4));
+
+
+	// 3. Fetch info.json
 	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
 	console.log(expr)
 	let info_url = await cloudinary.search

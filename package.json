@@ -24,7 +24,7 @@
     "prop-types": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "react-grid-gallery": "^1.0.0",
+    "react-photo-album": "^2.2.2",
     "sass": "^1.62.1",
     "yet-another-react-lightbox": "^3.8.2"
   },
