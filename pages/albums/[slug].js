@@ -56,7 +56,7 @@ export default function Album({ slug, info, images }) {
 	//
 	// Generate array of lightbox slides
 	//
-	const slides = images.map(({ src, width, height, filename, title }) => ({
+	const slides = images.map(({ src, width, height, title }) => ({
 		src,
 		width,
 		height,
@@ -169,8 +169,7 @@ export async function getStaticProps({ params }) {
 		src: cloudinary.url(img.public_id),
 		width: img.width,
 		height: img.height,
-		filename: img.filename,
-		title: (info.captions && info.captions[img.filename]) ?? "",
+		title: (info.captions && info.captions[img.filename.toLowerCase()]) ?? "",
 		srcSet: breakpoints.map((breakpoint) => {
 			const height = Math.round((img.height / img.width) * breakpoint);
 			const dict = {

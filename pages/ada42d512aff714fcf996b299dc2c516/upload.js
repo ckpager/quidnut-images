@@ -30,8 +30,11 @@ export default function Upload({ albums }) {
             cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
             uploadPreset: "ml_default",
         }, (error, result) => {
-            if (!error && result && result.event === "success") {
-                addImage(result.info);
+            if (!error && result) {
+                if (result.event === "success") {
+                    console.log("***Add image", result.info)
+                    addImage(result.info);
+                }
             }
         })
     }, [])
@@ -42,7 +45,7 @@ export default function Upload({ albums }) {
     }
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
-        var captions = Object.fromEntries(images.map((i) => [i.original_filename, (
+        var captions = Object.fromEntries(images.map((i) => [i.original_filename.toLowerCase(), (
             i.image_metadata && (
                 i.image_metadata["Caption-Abstract"] ||
                 i.image_metadata.Description ||
@@ -52,7 +55,7 @@ export default function Upload({ albums }) {
         var info = {
             'display_name': album,
             'description': description,
-            'cover_photo': coverPhoto,
+            'cover_photo': coverPhoto.toLowerCase(),
             'captions': captions
         }
 
@@ -100,7 +103,7 @@ export default function Upload({ albums }) {
                         variant='outlined'
                         label="Cover photo"
                         id="cover-photo"
-                        helperText="Ex: fBurma-003.jpg"
+                        helperText="Case insensitive. Ex: fBurma-003.jpg"
                         value={coverPhoto}
                         onChange={(e) => setCoverPhoto(e.target.value)}
                     />
@@ -142,8 +145,8 @@ export default function Upload({ albums }) {
             </Box>
 
             <ImageList sx={{ width: 500, height: 450 }}>
-                {images.map((item) => (
-                    <ImageListItem key={item.asset_id}>
+                {images.map((item, index) => (
+                    <ImageListItem key={index}>
                         <CldImage
                             height={100}
                             width={100}
