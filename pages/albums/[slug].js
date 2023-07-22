@@ -56,11 +56,11 @@ export default function Album({ slug, info, images }) {
 	//
 	// Generate array of lightbox slides
 	//
-	const slides = images.map(({ src, width, height, filename }) => ({
+	const slides = images.map(({ src, width, height, filename, title }) => ({
 		src,
 		width,
 		height,
-		description: (info.captions && info.captions[filename + ".JPG"]) ?? ""
+		description: title
 	}));
 
 	return (
@@ -95,12 +95,12 @@ export default function Album({ slug, info, images }) {
 						on={{ view: ({ index }) => setIndex(index) }}
 
 						slideshow={{ ref: slideshowRef }}
-						 on={{
-						 	click: () => {
-						 		(slideshowRef.current?.playing
-						 			? slideshowRef.current?.pause
-						 			: slideshowRef.current?.play)?.();
-						 	},
+						on={{
+							click: () => {
+								(slideshowRef.current?.playing
+									? slideshowRef.current?.pause
+									: slideshowRef.current?.play)?.();
+							},
 						}}
 
 						zoom={{ ref: zoomRef }}
@@ -143,10 +143,24 @@ export async function getStaticProps({ params }) {
 		.execute()
 		.then(resp => resp.resources)
 
-	console.log(`images fetched: ${fetchedImages.length}`);
+	// console.log(`images fetched: ${fetchedImages.length}`);
 	
-	// 2. Create photo gallery array with srcSet for responsive URLs
-	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200];
+
+	// 2. Fetch info.json
+	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
+	console.log(expr)
+	let info_url = await cloudinary.search
+		.expression(expr)
+		.max_results(1)
+		.execute()
+		.then(resp => resp.resources[0].secure_url)  
+
+	// console.log(`JSON ${info_url}`)
+
+	let info = await fetch(info_url).then(resp => resp.json())
+
+	// 3. Create photo gallery array with srcSet for responsive URLs
+	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200, 1600];
 
 	const cloudinaryLink = (public_id, width, height) => 
 		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
@@ -156,6 +170,7 @@ export async function getStaticProps({ params }) {
 		width: img.width,
 		height: img.height,
 		filename: img.filename,
+		title: (info.captions && info.captions[img.filename]) ?? "",
 		srcSet: breakpoints.map((breakpoint) => {
 			const height = Math.round((img.height / img.width) * breakpoint);
 			const dict = {
@@ -166,21 +181,7 @@ export async function getStaticProps({ params }) {
 			return dict
 		}),
 	}));
-	console.log("All images:", JSON.stringify(images, undefined, 4));
-
-
-	// 3. Fetch info.json
-	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
-	console.log(expr)
-	let info_url = await cloudinary.search
-		.expression(expr)
-		.max_results(1)
-		.execute()
-		.then(resp => resp.resources[0].secure_url)  
-
-	console.log(`JSON ${info_url}`)
-
-	let info = await fetch(info_url).then(resp => resp.json())
+	// console.log("Processed images:", JSON.stringify(images, undefined, 4));
 
 	return {
 		props: {

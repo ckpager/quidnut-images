@@ -31,7 +31,6 @@ export default function Upload({ albums }) {
             uploadPreset: "ml_default",
         }, (error, result) => {
             if (!error && result && result.event === "success") {
-                console.log("result", result, error)
                 addImage(result.info);
             }
         })
@@ -43,14 +42,19 @@ export default function Upload({ albums }) {
     }
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
-        var captions = Object.fromEntries(images.map((i) => [path.basename(i.path), (i.image_metadata && i.image_metadata.ImageDescription) || ""]))
+        var captions = Object.fromEntries(images.map((i) => [i.original_filename, (
+            i.image_metadata && (
+                i.image_metadata["Caption-Abstract"] ||
+                i.image_metadata.Description ||
+                i.image_metadata.ImageDescription
+            )
+        ) || ""]))
         var info = {
             'display_name': album,
             'description': description,
             'cover_photo': coverPhoto,
             'captions': captions
         }
-        console.log(info)
 
         fetch(`/api/ada42d512aff714fcf996b299dc2c516/upload/${slug}`, {
             method: 'POST',
