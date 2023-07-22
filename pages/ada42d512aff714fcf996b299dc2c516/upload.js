@@ -80,8 +80,9 @@ export default function Upload({ albums }) {
                 <Box mt={3}>
                     <TextField
                         variant='outlined'
-                        label="Album name"
+                        label="Album display name"
                         id="album-name"
+                        helperText="Ex: Burma Feb 23"
                         value={album}
                         onChange={(e) => setAlbum(e.target.value)}
                     />
@@ -90,9 +91,9 @@ export default function Upload({ albums }) {
                 <Box mt={3}>
                     <TextField
                         variant='outlined'
-                        label="Folder slug"
+                        label="Album folder filename"
                         id="folder-slug"
-                        helperText="Ex: yy-mm-country"
+                        helperText="Ex: 23-02-Burma then 23-02-z-Laos"
                         value={slug}
                         onChange={(e) => setSlug(e.target.value)}
                     />
@@ -101,7 +102,7 @@ export default function Upload({ albums }) {
                 <Box mt={3}>
                     <TextField
                         variant='outlined'
-                        label="Cover photo"
+                        label="Cover photo filename"
                         id="cover-photo"
                         helperText="Case insensitive. Ex: fBurma-003.jpg"
                         value={coverPhoto}
@@ -114,9 +115,9 @@ export default function Upload({ albums }) {
                         variant='outlined'
                         multiline
                         minRows={3}
-                        label="Album description"
+                        label="Optional description"
                         id="album-description"
-                        value={description}
+                        value={description} 
                         onChange={(e) => setDescription(e.target.value)}
                     />
                 </Box>
@@ -139,7 +140,7 @@ export default function Upload({ albums }) {
                         onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
                         disabled={images.length === 0}
                     >
-                        Upload info.json
+                        Create info.json
                     </Button>
                 </Box>
             </Box>
