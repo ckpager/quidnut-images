@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { v2 as cloudinary } from 'cloudinary'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
@@ -30,17 +30,17 @@ export default function Album({ slug, info, images }) {
 	const router = useRouter();
 	const photoNum = parseInt(router.asPath.split('#')[1] || '-1');
 
-	const [index, setIndex] = React.useState(photoNum);
-	const captionsRef = React.useRef(null);
-	const fullscreenRef = React.useRef(null);
-	const slideshowRef = React.useRef(null);
-	const zoomRef = React.useRef(null);
+	const [index, setIndex] = useState(photoNum);
+	const captionsRef = useRef(null);
+	const fullscreenRef = useRef(null);
+	const slideshowRef = useRef(null);
+	const zoomRef = useRef(null);
 
 	//
 	// Show the index of the visible slide as a hash in the URL
 	// Use "replace" so the URL change doesn't get added to the history.
 	//
-	React.useEffect(() => {
+	useEffect(() => {
 		const { asPath } = router
 		let [pathRoot, pathHash = ''] = asPath.split('#')
 		let options = { shallow: true, scroll: false }
