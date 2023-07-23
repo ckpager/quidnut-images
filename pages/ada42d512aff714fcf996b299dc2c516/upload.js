@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
-import { CldImage } from 'next-cloudinary';
+// import { CldImage } from 'next-cloudinary';
 // import QImage from '/components/QImage';
+import UploadThumb from '/components/UploadThumb';
 
-import { Container, Box, Button, TextField, ImageList, ImageListItem, ImageListItemBar, IconButton } from '@mui/material'
+import { Container, Box, Button, TextField, ImageList, Typography, } from '@mui/material'
 import { LoadingButton } from '@mui/lab';
 // import IconButton from '@mui/material/IconButton';
 import InfoIcon from '@mui/icons-material/Info';
@@ -12,14 +13,15 @@ import path from 'path';
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
     const addImage = (image) => {
-        setImages((prevImages) => [...prevImages, image]);
+        let sorted = [...images, image].sort((a, b) =>
+            a.original_filename.localeCompare(b.original_filename, undefined, { sensitivity: 'base' }))
+        setImages(sorted);
     }
 
     // Form fields
     const [album, setAlbum] = useState("")
     const [slug, setSlug] = useState("")
     const [description, setDescription] = useState("")
-    const [coverPhoto, setCoverPhoto] = useState("")
     const [jsonUploading, setJSONUploading] = useState(false)
 
     const cloudinaryRef = useRef();
@@ -73,6 +75,12 @@ export default function Upload({ albums }) {
             .catch(err => { console.log(err); setJSONUploading(false) })
     }
 
+    const [coverPhoto, setCoverPhoto] = useState("");
+
+    const handleRadioChange = (event) => {
+        setCoverPhoto(event.target.value);
+    }
+
     return (
         <Container maxWidth="md">
             <Box sx={{ my: 8 }}>
@@ -107,17 +115,6 @@ export default function Upload({ albums }) {
                 <Box mt={3}>
                     <TextField
                         variant='outlined'
-                        label="Cover photo filename"
-                        id="cover-photo"
-                        helperText="Case insensitive. Ex: fBurma-003.jpg"
-                        value={coverPhoto}
-                        onChange={(e) => setCoverPhoto(e.target.value.toLowerCase())}
-                    />
-                </Box>
-
-                <Box mt={3}>
-                    <TextField
-                        variant='outlined'
                         multiline
                         minRows={3}
                         label="Optional description"
@@ -132,48 +129,32 @@ export default function Upload({ albums }) {
                     <Button
                         variant='contained'
                         onClick={() => openUploader(slug)}
-                        disabled={album === "" || slug === "" || coverPhoto === ""}
+                        disabled={album === "" || slug === ""}
                     >
                         Upload images
                     </Button>
                 </Box>
-
-
-                <Box mt={3}>
-                    <LoadingButton
-                        variant='contained'
-                        onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
-                        disabled={images.length === 0}
-                        loading={jsonUploading}
-                    >
-                        Create info.json
-                    </LoadingButton>
-                </Box>
             </Box>
 
-            <ImageList sx={{ width: 500, height: 450 }}>
-                {images.map((item, index) => (
-                    <ImageListItem key={index}>
-                        <CldImage
-                            height={100}
-                            width={100}
-                            crop="thumb"
-                            src={item.public_id}
-                            loading="lazy"
-                            alt="alt"
-                        />
-                        <ImageListItemBar
-                            subtitle={item.image_metadata && item.image_metadata.ImageDescription}
-                            actionIcon={
-                                <IconButton
-                                    sx={{ color: 'rgba(255, 255, 255, 0.54)' }}
-                                >
-                                    <InfoIcon />
-                                </IconButton>
-                            }
-                        />
-                    </ImageListItem>
-                ))}
+            <Typography variant='h4'>Choose cover image:</Typography>
+            <Box mt={3}>
+                <LoadingButton
+                    variant='contained'
+                    onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
+                    disabled={images.length === 0 || !coverPhoto || coverPhoto.length === 0}
+                    loading={jsonUploading}
+                >
+                    Create info.json
+                </LoadingButton>
+            </Box>
+
+            <ImageList cols={3} sx={{ width: 700, height: 450 }}>
+                {images.map((item, index) =>
+                    <UploadThumb
+                        item={item}
+                        coverPhoto={coverPhoto}
+                        handleRadioChange={handleRadioChange}
+                    />)}
             </ImageList>
         </Container>
     )
