@@ -40,7 +40,7 @@ export default function Upload({ albums }) {
     }, [])
 
     const openUploader = (upload_folder) => {
-        widgetRef.current.update({ folder: `albums/${upload_folder}` })
+        widgetRef.current.update({ folder: `albums/${upload_folder.toLowerCase()}` })
         widgetRef.current.open()
     }
 

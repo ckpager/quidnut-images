@@ -137,7 +137,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
 	// 1a. Fetch all images
 	let fetchedImages = await cloudinary.search
-		.expression(`type=upload AND folder=albums/${params.slug} AND resource_type=image`)
+		.expression(`type=upload AND folder=albums/${params.slug.toLowerCase()} AND resource_type=image`)
 		.sort_by('filename', 'asc')
 		.max_results(500)
 		.execute()
