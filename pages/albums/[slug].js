@@ -28,9 +28,11 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 export default function Album({ slug, info, images }) {
 	const router = useRouter();
-	const photoNum = parseInt(router.asPath.split('#')[1] || '-1');
+	
+	// URL Fragment is 1-indexed, but the YARL index is 0-indexed
+	const fragmentIndex = parseInt(router.asPath.split('#')[1] || '0') - 1;
+	const [index, setIndex] = useState(fragmentIndex);
 
-	const [index, setIndex] = useState(photoNum);
 	const captionsRef = useRef(null);
 	const fullscreenRef = useRef(null);
 	const slideshowRef = useRef(null);
@@ -44,11 +46,12 @@ export default function Album({ slug, info, images }) {
 		const { asPath } = router
 		let [pathRoot, pathHash = ''] = asPath.split('#')
 		let options = { shallow: true, scroll: false }
+		let newHash = `${index + 1}`;
 
 		if (index == -1) {
 			router.replace({ pathname: pathRoot, hash: '' }, undefined, options)
-		} else {
-			router.replace({ pathname: pathRoot, hash: `${index}` }, undefined, options)
+		} else if (newHash != pathHash) {
+			router.replace({ pathname: pathRoot, hash: newHash }, undefined, options)
 		}
 	}, [index])
 
@@ -92,22 +95,18 @@ export default function Album({ slug, info, images }) {
 						carousel={{ finite: true, padding: "5px" }}
 						index={index}
 						close={() => setIndex(-1)}
-						on={{ view: ({ index }) => setIndex(index) }}
-
 						slideshow={{ ref: slideshowRef }}
+						zoom={{ ref: zoomRef }}
+
 						on={{
 							click: () => {
 								(slideshowRef.current?.playing
 									? slideshowRef.current?.pause
 									: slideshowRef.current?.play)?.();
+								zoomRef.current?.zoomIn()
 							},
+							view: ({ index }) => setIndex(index)
 						}}
-
-						zoom={{ ref: zoomRef }}
-						on={{
-							click: () => zoomRef.current?.zoomIn()
-						}}
-
 					/>
 				</Box>
 			</Container>
