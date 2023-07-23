@@ -7,6 +7,9 @@ import Link from '/src/Link';
 import {
   Box,
   Container,
+  ImageList,
+  ImageListItem,
+  ImageListItemBar,
   Typography
 } from "@mui/material";
 
@@ -23,9 +26,18 @@ export default function Index({ albums }) {
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
           </Typography>
-          <ul>
-            {items}
-          </ul>
+          <ImageList sx={{ width: 750 }}>
+            {albums.map((album, index) => (
+              <ImageListItem key={index}>
+                <Link href={`albums/${album.slug}`}>
+                  <img src={album.cover_photo_url} alt={album.display_name} loading="lazy" />
+                  <ImageListItemBar
+                    title={album.display_name}
+                    position='below' />
+                </Link>
+              </ImageListItem>
+            ))}
+          </ImageList>
         </Box>
       </Container>
     </>
@@ -54,7 +66,12 @@ export async function getStaticProps({ params }) {
       .then(resp => resp.resources[0].secure_url)  
 
     let info = await fetch(info_url).then(resp => resp.json())
-    albums.push({ "display_name": info.display_name, "slug": folder.name })
+    let photo_public_id = `albums/${folder.name.toLowerCase()}/${info.cover_photo}`
+    albums.push({
+      "display_name": info.display_name,
+      "slug": folder.name,
+      "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
+    })
   }
 
   albums.sort((a, b) => a.slug < b.slug)
