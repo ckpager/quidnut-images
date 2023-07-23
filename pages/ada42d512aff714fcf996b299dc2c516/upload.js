@@ -40,7 +40,7 @@ export default function Upload({ albums }) {
     }, [])
 
     const openUploader = (upload_folder) => {
-        widgetRef.current.update({ folder: `albums/${upload_folder.toLowerCase()}` })
+        widgetRef.current.update({ folder: `albums/${upload_folder}` })
         widgetRef.current.open()
     }
 
@@ -55,7 +55,7 @@ export default function Upload({ albums }) {
         var info = {
             'display_name': album,
             'description': description,
-            'cover_photo': coverPhoto.toLowerCase(),
+            'cover_photo': coverPhoto,
             'captions': captions
         }
 
@@ -95,7 +95,7 @@ export default function Upload({ albums }) {
                         id="folder-slug"
                         helperText="Ex: 23-02-Burma then 23-02-z-Laos"
                         value={slug}
-                        onChange={(e) => setSlug(e.target.value)}
+                        onChange={(e) => setSlug(e.target.value.toLowerCase())}
                     />
                 </Box>
 
@@ -106,7 +106,7 @@ export default function Upload({ albums }) {
                         id="cover-photo"
                         helperText="Case insensitive. Ex: fBurma-003.jpg"
                         value={coverPhoto}
-                        onChange={(e) => setCoverPhoto(e.target.value)}
+                        onChange={(e) => setCoverPhoto(e.target.value.toLowerCase())}
                     />
                 </Box>
 

@@ -55,23 +55,34 @@ export async function getStaticProps({ params }) {
 
   var albums = []
   let folders = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+  console.log("Building index for :", folders)
 
   for (const folder of folders) {
     // Fetch info.json
-    const expr = `public_id=albums/${folder.name.toLowerCase()}/info.json`
+    const expr = `public_id=${folder.path}/info.json`
     let info_url = await cloudinary.search
       .expression(expr)
       .max_results(1)
       .execute()
-      .then(resp => resp.resources[0].secure_url)  
+      .then(resp => {
+        if (resp.resources.length) {
+          return resp.resources[0].secure_url
+        } else {
+          console.log(`ERROR: Can't find folder ${folder.path}. Skipping.`)
+          return null
+        }
+      }
+      )
 
-    let info = await fetch(info_url).then(resp => resp.json())
-    let photo_public_id = `albums/${folder.name.toLowerCase()}/${info.cover_photo}`
-    albums.push({
-      "display_name": info.display_name,
-      "slug": folder.name,
-      "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
-    })
+    if (info_url) {
+      let info = await fetch(info_url).then(resp => resp.json())
+      let photo_public_id = `${folder.path}/${info.cover_photo}`
+      albums.push({
+        "display_name": info.display_name,
+        "slug": folder.name,
+        "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
+      })
+    }
   }
 
   albums.sort((a, b) => a.slug < b.slug)
