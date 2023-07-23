@@ -148,7 +148,7 @@ export default function Upload({ albums }) {
                 </LoadingButton>
             </Box>
 
-            <ImageList cols={3} sx={{ width: 700, height: 450 }}>
+            <ImageList cols={4} rowHeight={210} sx={{ width: 700, height: 450 }}>
                 {images.map((item, index) =>
                     <UploadThumb
                         item={item}
@@ -157,5 +157,5 @@ export default function Upload({ albums }) {
                     />)}
             </ImageList>
         </Container>
-    )
+    )      
 }

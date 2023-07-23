@@ -6,10 +6,10 @@ export default function UploadThumb({ item, coverPhoto, handleRadioChange }) {
     return (
         <ImageListItem
             key={item.original_filename}
-            sx={{ width: 200 }}>
+            sx={{ width: 164 }}>
             <CldImage
-                height={200}
-                width={200}
+                height={164}
+                width={164}
                 crop="thumb"
                 src={item.public_id}
                 loading="lazy"
