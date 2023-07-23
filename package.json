@@ -16,6 +16,7 @@
     "@emotion/server": "latest",
     "@emotion/styled": "latest",
     "@mui/icons-material": "latest",
+    "@mui/lab": "^5.0.0-alpha.137",
     "@mui/material": "latest",
     "cloudinary": "^1.36.4",
     "exifr": "^7.1.3",

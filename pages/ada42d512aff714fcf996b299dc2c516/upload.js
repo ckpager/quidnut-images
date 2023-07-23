@@ -4,6 +4,7 @@ import { CldImage } from 'next-cloudinary';
 // import QImage from '/components/QImage';
 
 import { Container, Box, Button, TextField, ImageList, ImageListItem, ImageListItemBar, IconButton } from '@mui/material'
+import { LoadingButton } from '@mui/lab';
 // import IconButton from '@mui/material/IconButton';
 import InfoIcon from '@mui/icons-material/Info';
 import path from 'path';
@@ -19,6 +20,7 @@ export default function Upload({ albums }) {
     const [slug, setSlug] = useState("")
     const [description, setDescription] = useState("")
     const [coverPhoto, setCoverPhoto] = useState("")
+    const [jsonUploading, setJSONUploading] = useState(false)
 
     const cloudinaryRef = useRef();
     const widgetRef = useRef();
@@ -59,6 +61,7 @@ export default function Upload({ albums }) {
             'captions': captions
         }
 
+        setJSONUploading(true)
         fetch(`/api/ada42d512aff714fcf996b299dc2c516/upload/${slug}`, {
             method: 'POST',
             headers: {
@@ -66,6 +69,8 @@ export default function Upload({ albums }) {
             },
             body: JSON.stringify(info),
         })
+            .then(() => setJSONUploading(false))
+            .catch(err => { console.log(err); setJSONUploading(false) })
     }
 
     return (
@@ -135,13 +140,14 @@ export default function Upload({ albums }) {
 
 
                 <Box mt={3}>
-                    <Button
+                    <LoadingButton
                         variant='contained'
                         onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
                         disabled={images.length === 0}
+                        loading={jsonUploading}
                     >
                         Create info.json
-                    </Button>
+                    </LoadingButton>
                 </Box>
             </Box>
 
