@@ -26,7 +26,7 @@ export default function Index({ albums }) {
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
           </Typography>
-          <ImageList sx={{ width: 600 }}>
+          <ImageList cols={3} sx={{ width: 850 }}>
             {albums.reverse().map((album, index) => (
               <ImageListItem key={index}>
                 <Link href={`albums/${album.slug}`}>
