@@ -1,7 +1,7 @@
 import { ImageListItem, ImageListItemBar, IconButton, Radio } from '@mui/material'
 import { CldImage } from 'next-cloudinary';
 
-export default function UploadThumb({ item, coverPhoto, handleRadioChange }) {
+export default function UploadThumb({ item, coverPhoto, setCoverPhoto }) {
 
     return (
         <ImageListItem
@@ -14,6 +14,7 @@ export default function UploadThumb({ item, coverPhoto, handleRadioChange }) {
                 src={item.public_id}
                 loading="lazy"
                 alt={item.original_filename}
+                onClick={(event) => setCoverPhoto(event.target.alt)}
             />
             <ImageListItemBar
                 title={item.original_filename}
@@ -22,7 +23,7 @@ export default function UploadThumb({ item, coverPhoto, handleRadioChange }) {
                 actionIcon={
                     <Radio
                         checked={coverPhoto === item.original_filename}
-                        onChange={handleRadioChange}
+                        onChange={(event) => setCoverPhoto(event.target.value)}
                         value={item.original_filename}
                         name="uploadRadioButtons"
                         inputProps={{ 'aria-label': item.original_filename }}

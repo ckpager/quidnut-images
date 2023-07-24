@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
-// import { CldImage } from 'next-cloudinary';
-// import QImage from '/components/QImage';
 import UploadThumb from '/components/UploadThumb';
 
 import { Container, Box, Button, TextField, ImageList, Typography, } from '@mui/material'
 import { LoadingButton } from '@mui/lab';
-// import IconButton from '@mui/material/IconButton';
-import InfoIcon from '@mui/icons-material/Info';
-import path from 'path';
 
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
@@ -23,6 +18,7 @@ export default function Upload({ albums }) {
     const [slug, setSlug] = useState("")
     const [description, setDescription] = useState("")
     const [jsonUploading, setJSONUploading] = useState(false)
+    const [coverPhoto, setCoverPhoto] = useState("");
 
     const cloudinaryRef = useRef();
     const widgetRef = useRef();
@@ -73,12 +69,6 @@ export default function Upload({ albums }) {
         })
             .then(() => setJSONUploading(false))
             .catch(err => { console.log(err); setJSONUploading(false) })
-    }
-
-    const [coverPhoto, setCoverPhoto] = useState("");
-
-    const handleRadioChange = (event) => {
-        setCoverPhoto(event.target.value);
     }
 
     return (
@@ -153,9 +143,9 @@ export default function Upload({ albums }) {
                     <UploadThumb
                         item={item}
                         coverPhoto={coverPhoto}
-                        handleRadioChange={handleRadioChange}
+                        setCoverPhoto={setCoverPhoto}
                     />)}
             </ImageList>
         </Container>
-    )      
+    )
 }
