@@ -78,6 +78,7 @@ export default function Upload({ albums }) {
                 <Head>
                     <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript">  
                     </script> 
+                    <title>Upload: Quidnut Photos</title>
                 </Head>
 
                 <Box mt={3}>
