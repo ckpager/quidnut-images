@@ -21,13 +21,13 @@ export default function Index({ albums }) {
       <Head>
         <title>Quidnut Photos</title>
       </Head>
-      <Container maxWidth="sm">
-        <Box sx={{ my: 8 }}>
+      <Container maxWidth="md">
+        <Box sx={{ my: 5 }}>
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
           </Typography>
-          <ImageList sx={{ width: 750 }}>
-            {albums.map((album, index) => (
+          <ImageList sx={{ width: 600 }}>
+            {albums.reverse().map((album, index) => (
               <ImageListItem key={index}>
                 <Link href={`albums/${album.slug}`}>
                   <img src={album.cover_photo_url} alt={album.display_name} loading="lazy" />

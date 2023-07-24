@@ -71,7 +71,7 @@ export default function Album({ slug, info, images }) {
 			<Head>
 				<title>{`${info.display_name} : Quidnut Photos`}</title>
 			</Head>
-			<Container maxWidth="md">
+			<Container maxWidth="lg">
 				<Box sx={{ my: 8 }}>
 					<Link href="/">← Back</Link>	
 					<Typography variant="h4" component="h1" gutterBottom>
@@ -83,7 +83,7 @@ export default function Album({ slug, info, images }) {
 					<PhotoAlbum
 						layout="rows"
 						photos={images}
-						spacing={3}
+						spacing={5}
 						onClick={({ index }) => setIndex(index)}
 					/>
 					<Lightbox

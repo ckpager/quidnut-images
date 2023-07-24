@@ -106,7 +106,7 @@ export default function Upload({ albums }) {
                         variant='outlined'
                         label="Album folder filename"
                         id="folder-slug"
-                        helperText="Ex: 23-02-Burma then 23-02-z-Laos"
+                        helperText="Ex: 23-02-burma then 23-02-z-laos"
                         value={slug}
                         onChange={(e) => setSlug(e.target.value.toLowerCase())}
                     />
