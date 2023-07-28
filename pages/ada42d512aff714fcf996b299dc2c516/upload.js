@@ -143,6 +143,7 @@ export default function Upload({ albums }) {
                 {images.map((item, index) =>
                     <UploadThumb
                         item={item}
+                        key={index}
                         coverPhoto={coverPhoto}
                         setCoverPhoto={setCoverPhoto}
                     />)}
