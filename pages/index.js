@@ -27,7 +27,7 @@ export default function Index({ albums }) {
             Chet Is Going Places
           </Typography>
           <ImageList cols={3} sx={{ width: 850 }}>
-            {albums.reverse().map((album, index) => (
+            {albums.map((album, index) => (
               <ImageListItem key={index}>
                 <Link href={`albums/${album.slug}`}>
                   <img src={album.cover_photo_url} alt={album.display_name} loading="lazy" />
@@ -85,7 +85,7 @@ export async function getStaticProps({ params }) {
     }
   }
 
-  albums.sort((a, b) => a.slug < b.slug)
+  albums.sort((a,b) => a.slug.localeCompare(b.slug)).reverse()
 
   return {
     props: {
