@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
 import UploadThumb from '/components/UploadThumb';
+import { normalizedCompare } from 'src/utils';
 
 import { Container, Box, Button, TextField, ImageList, Typography, } from '@mui/material'
 import { LoadingButton } from '@mui/lab';
@@ -8,9 +9,10 @@ import { LoadingButton } from '@mui/lab';
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
     const addImage = (image) => {
-        let sorted = [...images, image].sort((a, b) =>
-            a.original_filename.localeCompare(b.original_filename, undefined, { sensitivity: 'base' }))
-        setImages(sorted);
+        setImages((orig) => {
+            [...orig, image].sort((a, b) =>
+                normalizedCompare(a.original_filename, b.original_filename))
+        })
     }
 
     // Form fields

@@ -3,6 +3,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import Head from 'next/head'
 
 import Link from '/src/Link';
+import { normalizedCompare } from 'src/utils';
 
 import {
   Box,
@@ -85,7 +86,7 @@ export async function getStaticProps({ params }) {
     }
   }
 
-  albums.sort((a,b) => a.slug.localeCompare(b.slug)).reverse()
+  albums.sort((a, b) => normalizedCompare(a.slug, b.slug)).reverse()
 
   return {
     props: {
