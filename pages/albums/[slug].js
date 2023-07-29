@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useReducer } from 'react';
 import { v2 as cloudinary } from 'cloudinary'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
@@ -30,8 +30,10 @@ export default function Album({ slug, info, images }) {
 	const router = useRouter();
 	
 	// URL Fragment is 1-indexed, but the YARL index is 0-indexed
-	const fragmentIndex = parseInt(router.asPath.split('#')[1] || '0') - 1;
-	const [index, setIndex] = useState(fragmentIndex);
+	const fragIdx = parseInt(router.asPath.split('#')[1] || '0');
+	const initialIdx = (!isNaN(fragIdx) && fragIdx >= 0 && fragIdx <= images.length) ? fragIdx - 1 : -1;
+	const [index, setIndex] = useState(initialIdx);
+	const forceUpdate = useReducer()
 
 	const captionsRef = useRef(null);
 	const fullscreenRef = useRef(null);
@@ -54,6 +56,25 @@ export default function Album({ slug, info, images }) {
 			router.replace({ pathname: pathRoot, hash: newHash }, undefined, options)
 		}
 	}, [index])
+
+	//
+	// Allow changes in the hash directly in the URL bar
+	// Ignore invalid image numbers and just leave the URL alone.
+	//
+	useEffect(() => {
+		const onWindowHashChange = () => {
+			const idx = parseInt(window.location.hash.split('#')[1] || '0');
+
+			if (!isNaN(idx) && idx >= 0 && idx <= images.length) {
+				setIndex(idx - 1)
+			}
+		}
+		window.addEventListener('hashchange', onWindowHashChange)
+		
+		return () => {
+			window.removeEventListener('hashchange', onWindowHashChange)
+		}
+	}, [router.asPath, router.events])
 
 
 	//
