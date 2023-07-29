@@ -4,6 +4,7 @@ import Head from 'next/head'
 
 import Link from '/src/Link';
 import { normalizedCompare } from 'src/utils';
+import useBreakpoint from 'src/useBreakpoint';
 
 import {
   Box,
@@ -16,6 +17,14 @@ import {
 
 export default function Index({ albums }) {
   const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/albums/${a.slug}`}>{a.display_name}</Link></li>)
+  const breakpoint = useBreakpoint();
+  const cols = {
+    xs: 1,
+    sm: 2,
+    md: 3,
+    lg: 3,
+    xl: 4,
+  }[breakpoint];
 
   return (
     <>
@@ -27,7 +36,7 @@ export default function Index({ albums }) {
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
           </Typography>
-          <ImageList cols={3} sx={{ width: 850 }}>
+          <ImageList cols={cols}>
             {albums.map((album, index) => (
               <ImageListItem key={index}>
                 <Link href={`albums/${album.slug}`}>
