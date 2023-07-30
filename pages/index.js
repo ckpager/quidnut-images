@@ -86,12 +86,15 @@ export async function getStaticProps({ params }) {
 
     if (info_url) {
       let info = await fetch(info_url).then(resp => resp.json())
-      let photo_public_id = `${folder.path}/${info.cover_photo}`
-      albums.push({
-        "display_name": info.display_name,
-        "slug": folder.name,
-        "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
-      })
+
+      if (!('is_public_album' in info) || info.is_public_album) {
+        let photo_public_id = `${folder.path}/${info.cover_photo}`
+        albums.push({
+          "display_name": info.display_name,
+          "slug": folder.name,
+          "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
+        })
+      }
     }
   }
 

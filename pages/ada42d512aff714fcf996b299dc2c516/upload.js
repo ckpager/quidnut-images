@@ -3,7 +3,7 @@ import Head from 'next/head'
 import UploadThumb from '/components/UploadThumb';
 import { normalizedCompare } from 'src/utils';
 
-import { Container, Box, Button, TextField, ImageList, Typography, } from '@mui/material'
+import { Container, Box, Button, Checkbox, TextField, ImageList, Typography, FormGroup, FormControlLabel } from '@mui/material'
 import { LoadingButton } from '@mui/lab';
 
 export default function Upload({ albums }) {
@@ -19,8 +19,9 @@ export default function Upload({ albums }) {
     const [album, setAlbum] = useState("")
     const [slug, setSlug] = useState("")
     const [description, setDescription] = useState("")
-    const [jsonUploading, setJSONUploading] = useState(false)
+    const [jsonUploading, setJSONUploading] = useState(false);
     const [coverPhoto, setCoverPhoto] = useState("");
+    const [isPublicAlbum, setIsPublicAlbum] = useState(true);
 
     const cloudinaryRef = useRef();
     const widgetRef = useRef();
@@ -58,7 +59,8 @@ export default function Upload({ albums }) {
             'display_name': album,
             'description': description,
             'cover_photo': coverPhoto,
-            'captions': captions
+            'captions': captions,
+            'is_public_album': isPublicAlbum
         }
 
         setJSONUploading(true)
@@ -117,6 +119,15 @@ export default function Upload({ albums }) {
                     />
                 </Box>
 
+                <Box mt={3}>
+                    <FormGroup>
+                        <FormControlLabel
+                            control={<Checkbox checked={isPublicAlbum} />}
+                            onChange={(event) => setIsPublicAlbum(event.target.checked)}
+                            label="Show on index page"
+                        />
+                    </FormGroup>
+                </Box>
 
                 <Box mt={3}>
                     <Button
