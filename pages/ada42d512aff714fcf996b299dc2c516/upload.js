@@ -181,7 +181,7 @@ export default function Upload({ albums }) {
                     variant='standard'
                     InputProps={{
                         startAdornment: (
-                            <InputAdornment>
+                            <InputAdornment position='start'>
                                 <SearchIcon />
                             </InputAdornment>
                         )
