@@ -10,6 +10,7 @@ import {
     Container,
     FormControlLabel,
     FormGroup,
+    Grid,
     ImageList,
     InputAdornment,
     TextField,
@@ -104,67 +105,71 @@ export default function Upload({ albums }) {
 
     return (
         <Container maxWidth="md">
+            <Head>
+                <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript">  
+                </script> 
+                <title>Upload: Quidnut Photos</title>
+            </Head>
+
             <Box sx={{ my: 8 }}>
 
-                <Head>
-                    <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript">  
-                    </script> 
-                    <title>Upload: Quidnut Photos</title>
-                </Head>
-
-                <Box mt={3}>
-                    <TextField
-                        variant='outlined'
-                        label="Album display name"
-                        id="album-name"
-                        helperText="Ex: Burma Feb 23"
-                        value={album}
-                        onChange={(e) => setAlbum(e.target.value)}
-                    />
-                </Box>
-
-                <Box mt={3}>
-                    <TextField
-                        variant='outlined'
-                        label="Album folder filename"
-                        id="folder-slug"
-                        helperText="Ex: 23-02-burma then 23-02-z-laos"
-                        value={slug}
-                        onChange={(e) => setSlug(e.target.value.toLowerCase())}
-                    />
-                </Box>
-
-                <Box mt={3}>
-                    <TextField
-                        variant='outlined'
-                        multiline
-                        minRows={3}
-                        label="Optional description"
-                        id="album-description"
-                        value={description} 
-                        onChange={(e) => setDescription(e.target.value)}
-                    />
-                </Box>
-
-                <Box mt={3}>
-                    <FormGroup>
-                        <FormControlLabel
-                            control={<Checkbox checked={isPublicAlbum} />}
-                            onChange={(event) => setIsPublicAlbum(event.target.checked)}
-                            label="Show on index page"
+                <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+                    <Grid item xs={4} sm={4} md={4}>
+                        <TextField
+                            variant='outlined'
+                            label="Album display name"
+                            id="album-name"
+                            helperText="Ex: Burma Feb 23"
+                            value={album}
+                            onChange={(e) => setAlbum(e.target.value)}
+                            fullWidth
                         />
-                    </FormGroup>
-                </Box>
+                    </Grid>
 
-                <Box mt={3}>
-                    <Button
-                        variant='contained'
-                        onClick={() => openUploader(slug)}
-                        disabled={album === "" || slug === ""}
-                    >
-                        Upload images
-                    </Button>
-                </Box>
+                    <Grid item xs={4} sm={4} md={4}>
+                        <TextField
+                            variant='outlined'
+                            label="Album folder filename"
+                            id="folder-slug"
+                            helperText="Ex: 23-02-burma then 23-02-z-laos"
+                            value={slug}
+                            onChange={(e) => setSlug(e.target.value.toLowerCase())}
+                            fullWidth
+                        />
+                    </Grid>
+
+                    <Grid item xs={4} sm={4} md={4}>
+                        <TextField
+                            variant='outlined'
+                            multiline
+                            minRows={2}
+                            label="Optional description"
+                            id="album-description"
+                            value={description} 
+                            onChange={(e) => setDescription(e.target.value)}
+                            fullWidth
+                        />
+                    </Grid>
+
+                    <Grid item xs={4} sm={4} md={4}>
+                        <FormGroup>
+                            <FormControlLabel
+                                control={<Checkbox checked={isPublicAlbum} />}
+                                onChange={(event) => setIsPublicAlbum(event.target.checked)}
+                                label="Show on index page"
+                            />
+                        </FormGroup>
+                    </Grid>
+
+                </Grid>
+                <Button
+                    variant='contained'
+                    onClick={() => openUploader(slug)}
+                    disabled={album === "" || slug === ""}
+                >
+                    Upload images
+                </Button>
+
             </Box>
 
             <Typography variant='h4'>Choose cover image:</Typography>
@@ -187,12 +192,13 @@ export default function Upload({ albums }) {
                         )
                     }}
                     sx={{
-                        float: "right"
+                        float: "right",
+                        width: "10rem"
                     }}
                     disabled={images.length === 0}
                     value={searchFilter}
                     onChange={(e) => setSearchFilter(e.target.value.toLowerCase())}
-                    placeholder='Image name or caption'
+                    placeholder='Name or caption'
                 />
             </Box>
 
