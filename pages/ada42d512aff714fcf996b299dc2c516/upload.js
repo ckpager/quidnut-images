@@ -36,7 +36,7 @@ export default function Upload({ albums }) {
 
             if (!orig.includes(item)) {
                 out = [...orig, item].sort((a, b) =>
-                    normalizedCompare(a.name, b.name))
+                    normalizedCompare(a.sortable_name, b.sortable_name))
             }
             
             return out
@@ -192,6 +192,7 @@ export default function Upload({ albums }) {
                     disabled={images.length === 0}
                     value={searchFilter}
                     onChange={(e) => setSearchFilter(e.target.value.toLowerCase())}
+                    placeholder='Image name or caption'
                 />
             </Box>
 
