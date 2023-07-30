@@ -5,28 +5,28 @@ export default function UploadThumb({ item, coverPhoto, setCoverPhoto }) {
 
     return (
         <ImageListItem
-            key={item.original_filename}
-            sx={{ width: 164 }}>
+            key={item.name}
+            sx={{ width: 180 }}>
             <CldImage
-                height={164}
-                width={164}
+                height={180}
+                width={180}
                 crop="thumb"
                 src={item.public_id}
                 loading="lazy"
-                alt={item.original_filename}
+                alt={item.name}
                 onClick={(event) => setCoverPhoto(event.target.alt)}
             />
             <ImageListItemBar
-                title={item.original_filename}
-                subtitle={item.image_metadata && item.image_metadata.Description}
+                title={item.name}
+                subtitle={item.caption}
                 position="below"
                 actionIcon={
                     <Radio
-                        checked={coverPhoto === item.original_filename}
+                        checked={coverPhoto === item.name}
                         onChange={(event) => setCoverPhoto(event.target.value)}
-                        value={item.original_filename}
+                        value={item.name}
                         name="uploadRadioButtons"
-                        inputProps={{ 'aria-label': item.original_filename }}
+                        inputProps={{ 'aria-label': item.name }}
                     />
                 }
             />

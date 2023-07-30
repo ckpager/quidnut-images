@@ -3,16 +3,44 @@ import Head from 'next/head'
 import UploadThumb from '/components/UploadThumb';
 import { normalizedCompare } from 'src/utils';
 
-import { Container, Box, Button, Checkbox, TextField, ImageList, Typography, FormGroup, FormControlLabel } from '@mui/material'
+import {
+    Box,
+    Button,
+    Checkbox,
+    Container,
+    FormControlLabel,
+    FormGroup,
+    ImageList,
+    InputAdornment,
+    TextField,
+    Typography,
+} from '@mui/material'
 import { LoadingButton } from '@mui/lab';
+import SearchIcon from '@mui/icons-material/Search';
 
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
     const addImage = (image) => {
-        setImages((orig) => 
-            [...orig, image].sort((a, b) =>
-                normalizedCompare(a.original_filename, b.original_filename))
-        )
+        setImages((orig) => {
+            var out = [...orig]
+            let item = {
+                name: image.original_filename,
+                sortable_name: image.original_filename.toLowerCase(),
+                public_id: image.public_id,
+                caption: (image.image_metadata && (
+                    image.image_metadata["Caption-Abstract"] ||
+                    image.image_metadata.Description ||
+                    image.image_metadata.ImageDescription
+                )) || ""
+            }
+
+            if (!orig.includes(item)) {
+                out = [...orig, item].sort((a, b) =>
+                    normalizedCompare(a.name, b.name))
+            }
+            
+            return out
+        })
     }
 
     // Form fields
@@ -22,6 +50,7 @@ export default function Upload({ albums }) {
     const [jsonUploading, setJSONUploading] = useState(false);
     const [coverPhoto, setCoverPhoto] = useState("");
     const [isPublicAlbum, setIsPublicAlbum] = useState(true);
+    const [searchFilter, setSearchFilter] = useState("");
 
     const cloudinaryRef = useRef();
     const widgetRef = useRef();
@@ -48,13 +77,7 @@ export default function Upload({ albums }) {
     }
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
-        var captions = Object.fromEntries(images.map((i) => [i.original_filename.toLowerCase(), (
-            i.image_metadata && (
-                i.image_metadata["Caption-Abstract"] ||
-                i.image_metadata.Description ||
-                i.image_metadata.ImageDescription
-            )
-        ) || ""]))
+        var captions = Object.fromEntries(images.map((i) => [i.sortable_name, i.caption]))
         var info = {
             'display_name': album,
             'description': description,
@@ -74,6 +97,10 @@ export default function Upload({ albums }) {
             .then(() => setJSONUploading(false))
             .catch(err => { console.log(err); setJSONUploading(false) })
     }
+
+    const imageMatches = (image, query) => 
+        image.sortable_name.includes(searchFilter) ||
+        image.caption.toLowerCase().includes(searchFilter)
 
     return (
         <Container maxWidth="md">
@@ -150,16 +177,33 @@ export default function Upload({ albums }) {
                 >
                     Create info.json
                 </LoadingButton>
+                <TextField
+                    variant='standard'
+                    InputProps={{
+                        startAdornment: (
+                            <InputAdornment>
+                                <SearchIcon />
+                            </InputAdornment>
+                        )
+                    }}
+                    sx={{
+                        float: "right"
+                    }}
+                    disabled={images.length === 0}
+                    value={searchFilter}
+                    onChange={(e) => setSearchFilter(e.target.value.toLowerCase())}
+                />
             </Box>
 
-            <ImageList cols={4} rowHeight={210} sx={{ width: 700, height: 450 }}>
-                {images.map((item, index) =>
-                    <UploadThumb
-                        item={item}
-                        key={index}
-                        coverPhoto={coverPhoto}
-                        setCoverPhoto={setCoverPhoto}
-                    />)}
+            <ImageList cols={4} rowHeight={240} sx={{ width: '100%', height: 450 }}>
+                {images.filter((item) => imageMatches(item, searchFilter))
+                    .map((item, index) =>
+                        <UploadThumb
+                            item={item}
+                            key={index}
+                            coverPhoto={coverPhoto}
+                            setCoverPhoto={setCoverPhoto}
+                        />)}
             </ImageList>
         </Container>
     )
