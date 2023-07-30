@@ -9,10 +9,10 @@ import { LoadingButton } from '@mui/lab';
 export default function Upload({ albums }) {
     const [images, setImages] = useState([]);
     const addImage = (image) => {
-        setImages((orig) => {
+        setImages((orig) => 
             [...orig, image].sort((a, b) =>
                 normalizedCompare(a.original_filename, b.original_filename))
-        })
+        )
     }
 
     // Form fields
