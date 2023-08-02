@@ -39,7 +39,7 @@ export default function Index({ albums }) {
           <ImageList cols={cols}>
             {albums.map((album, index) => (
               <ImageListItem key={index}>
-                <Link href={`albums/${album.slug}`} sx={{textDecoration: "none", mb: '25px'}}>
+                <Link href={`${album.slug}`} sx={{ textDecoration: "none", mb: '25px' }}>
                   <img src={album.cover_photo_url} alt={album.display_name} loading="lazy" />
                   <ImageListItemBar
                     title={album.display_name}
