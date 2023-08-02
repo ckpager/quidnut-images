@@ -26,7 +26,7 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 
 
-export default function Album({ slug, info, images }) {
+export default function Album({ info, images }) {
 	const router = useRouter();
 	
 	// URL Fragment is 1-indexed, but the YARL index is 0-indexed
@@ -180,31 +180,35 @@ export async function getStaticProps({ params }) {
 	let info = await fetch(info_url).then(resp => resp.json())
 
 	// 3. Create photo gallery array with srcSet for responsive URLs
-	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200, 1600];
+	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200];
 
 	const cloudinaryLink = (public_id, width, height) => 
 		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
 
-	const images = fetchedImages.map((img) => ({
-		src: cloudinary.url(img.public_id),
-		width: img.width,
-		height: img.height,
-		title: (info.captions && info.captions[img.filename.toLowerCase()]) ?? "",
-		srcSet: breakpoints.map((breakpoint) => {
-			const height = Math.round((img.height / img.width) * breakpoint);
-			const dict = {
-				src: cloudinaryLink(img.public_id, breakpoint, height),
-				width: breakpoint,
-				height,
-			}
-			return dict
-		}),
-	}));
+	const images = fetchedImages.map((img) => {
+		const maxWidth = 1600;
+		const primary_height = Math.round((img.height / img.width) * maxWidth);
+
+		return {
+			src: cloudinaryLink(img.public_id, maxWidth, primary_height),
+			width: img.width,
+			height: img.height,
+			title: (info.captions && info.captions[img.filename.toLowerCase()]) ?? "",
+			srcSet: breakpoints.map((breakpoint) => {
+				const height = Math.round((img.height / img.width) * breakpoint);
+				const dict = {
+					src: cloudinaryLink(img.public_id, breakpoint, height),
+					width: breakpoint,
+					height,
+				}
+				return dict
+			}),
+		}
+	});
 	// console.log("Processed images:", JSON.stringify(images, undefined, 4));
 
 	return {
 		props: {
-			slug: params.slug,
 			info: info,
 			images: images
 		}
