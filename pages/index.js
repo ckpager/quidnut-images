@@ -22,8 +22,8 @@ export default function Index({ albums }) {
     xs: 1,
     sm: 2,
     md: 3,
-    lg: 3,
-    xl: 4,
+    lg: 4,
+    xl: 5,
   }[breakpoint];
 
   return (
@@ -31,7 +31,7 @@ export default function Index({ albums }) {
       <Head>
         <title>Quidnut Photos</title>
       </Head>
-      <Container maxWidth="md">
+      <Container maxWidth="lg">
         <Box sx={{ my: 5 }}>
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
