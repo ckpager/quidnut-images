@@ -31,7 +31,7 @@ export default function Index({ albums }) {
       <Head>
         <title>Quidnut Photos</title>
       </Head>
-      <Container maxWidth="lg">
+      <Container maxWidth="md">
         <Box sx={{ my: 5 }}>
           <Typography variant="h4" component="h1" gutterBottom>
             Chet Is Going Places
@@ -39,7 +39,7 @@ export default function Index({ albums }) {
           <ImageList cols={cols}>
             {albums.map((album, index) => (
               <ImageListItem key={index}>
-                <Link href={`${album.slug}`} sx={{ textDecoration: "none", mb: '25px' }}>
+                <Link href={`${album.slug}`} sx={{ textDecoration: "none", lineHeight: '12px', mb: '18px' }}>
                   <img src={album.cover_photo_url} alt={album.display_name} loading="lazy" />
                   <ImageListItemBar
                     title={album.display_name}
