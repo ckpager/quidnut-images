@@ -180,13 +180,13 @@ export async function getStaticProps({ params }) {
 	let info = await fetch(info_url).then(resp => resp.json())
 
 	// 3. Create photo gallery array with srcSet for responsive URLs
-	const breakpoints = [48, 64, 96, 128, 256, 384, 640, 1000, 1200];
+	const breakpoints = [96, 192, 320, 480, 640, 800, 1200, 1600];
 
 	const cloudinaryLink = (public_id, width, height) => 
 		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
 
 	const images = fetchedImages.map((img) => {
-		const maxWidth = 1600;
+		const maxWidth = 2200;
 		const primary_height = Math.round((img.height / img.width) * maxWidth);
 
 		return {
