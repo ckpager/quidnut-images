@@ -6,14 +6,12 @@ import Link from '/src/Link';
 import { normalizedCompare } from 'src/utils';
 import useBreakpoint from 'src/useBreakpoint';
 
-import {
-  Box,
-  Container,
-  ImageList,
-  ImageListItem,
-  ImageListItemBar,
-  Typography
-} from "@mui/material";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import ImageList from "@mui/material/ImageList";
+import ImageListItem from "@mui/material/ImageListItem";
+import ImageListItemBar from "@mui/material/ImageListItemBar";
+import Typography from "@mui/material/Typography";
 
 export default function Index({ albums }) {
   const items = albums.map(a => <li key={`${a.slug}`}><Link href={`/albums/${a.slug}`}>{a.display_name}</Link></li>)

@@ -3,20 +3,20 @@ import Head from 'next/head'
 import UploadThumb from '/components/UploadThumb';
 import { normalizedCompare } from 'src/utils';
 
-import {
-    Box,
-    Button,
-    Checkbox,
-    Container,
-    FormControlLabel,
-    FormGroup,
-    Grid,
-    ImageList,
-    InputAdornment,
-    TextField,
-    Typography,
-} from '@mui/material'
-import { LoadingButton } from '@mui/lab';
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
+import Container from "@mui/material/Container";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
+import Grid from "@mui/material/Grid";
+import ImageList from "@mui/material/ImageList";
+import InputAdornment from "@mui/material/InputAdornment";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+
+import LoadingButton from '@mui/lab/LoadingButton';
+
 import SearchIcon from '@mui/icons-material/Search';
 
 export default function Upload({ albums }) {

@@ -1,4 +1,6 @@
-import { ImageListItem, ImageListItemBar, IconButton, Radio } from '@mui/material'
+import ImageListItem from '@mui/material/ImageListItem';
+import ImageListItemBar from '@mui/material/ImageListItemBar';
+import Radio from '@mui/material/Radio';
 import { CldImage } from 'next-cloudinary';
 
 export default function UploadThumb({ item, coverPhoto, setCoverPhoto }) {

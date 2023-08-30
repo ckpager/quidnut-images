@@ -1,7 +1,11 @@
 import { useState } from 'react'
 
-import { Container, Box, Button, Typography } from '@mui/material'
-import { LoadingButton } from '@mui/lab';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+import LoadingButton from '@mui/lab/LoadingButton';
 
 
 export default function Cloudinary({ albums }) {
