@@ -57,6 +57,9 @@ export default function Upload({ albums }) {
     const widgetRef = useRef();
 
     useEffect(() => {
+        console.log(`Creating upload widget. Cloud name: "${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}"`);
+        console.log(`API KEY: "${process.env.CLOUDINARY_KEY}"`);
+        console.log(`API SECRET: "${process.env.CLOUDINARY_SECRET}"`);
         cloudinaryRef.current = window.cloudinary;
         widgetRef.current = cloudinaryRef.current.createUploadWidget({
             sources: ['local'],
