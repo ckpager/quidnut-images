@@ -16,7 +16,7 @@ export default async function uploadInfoJSON(req, res) {
     })
 
     const { slug } = req.query;
-    var upload_stream = await cloudinary.uploader.upload_stream(
+    var upload_stream = cloudinary.uploader.upload_stream(
         {
             public_id: 'info.json',
             folder: `albums/${slug}`,
