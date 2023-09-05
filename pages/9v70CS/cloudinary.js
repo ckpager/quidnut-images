@@ -14,7 +14,7 @@ export default function Cloudinary({ albums }) {
 
     const deleteTestFolders = () => {
         setDeleting(true);
-        fetch(`/api/ada42d512aff714fcf996b299dc2c516/delete_test_folders`)
+        fetch(`/api/9v70CS/delete_test_folders`)
             .then((resp) => resp.json())
             .then((data) => { setDeletedFolders(data.deleted); setDeleting(false); })
             .catch(err => { console.log(err); setDeleting(false); })

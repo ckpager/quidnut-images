@@ -88,7 +88,7 @@ export default function Upload({ albums }) {
         }
 
         setJSONUploading(true)
-        fetch(`/api/ada42d512aff714fcf996b299dc2c516/upload/${slug}`, {
+        fetch(`/api/9v70CS/upload/${slug}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
