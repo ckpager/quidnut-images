@@ -40,8 +40,20 @@ export default async function uploadInfoJSON(req, res) {
 
     const { slug } = req.query;
     const jsonString = JSON.stringify(req.body, null, 2)
+    var status_code = 200
 
-    await uploadStringAsync(jsonString, slug)
+    await uploadStringAsync(jsonString, slug).then(async () => {
+        const hook = process.env.BUILD_HOOK
 
-    res.status(200).end()
+        if (hook) {
+            await fetch(hook, {
+                method: 'POST',
+                body: '{}'
+            }).then(() => { status_code = 202; console.log("Site rebuild kicked off") })
+        } else {
+            console.log("No build hook, skipping site rebuild")
+        }
+    })
+
+    res.status(status_code).end()
 };

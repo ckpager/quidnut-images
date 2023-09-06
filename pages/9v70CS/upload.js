@@ -49,6 +49,8 @@ export default function Upload({ albums }) {
     const [slug, setSlug] = useState("")
     const [description, setDescription] = useState("")
     const [jsonUploading, setJSONUploading] = useState(false);
+    const [uploadButtonClicked, setUploadButtonClicked] = useState(false);
+    const [uploadStatus, setUploadStatus] = useState("");
     const [coverPhoto, setCoverPhoto] = useState("");
     const [isPublicAlbum, setIsPublicAlbum] = useState(true);
     const [searchFilter, setSearchFilter] = useState("");
@@ -88,6 +90,8 @@ export default function Upload({ albums }) {
         }
 
         setJSONUploading(true)
+        setUploadButtonClicked(true)
+
         fetch(`/api/9v70CS/upload/${slug}`, {
             method: 'POST',
             headers: {
@@ -95,8 +99,24 @@ export default function Upload({ albums }) {
             },
             body: JSON.stringify(info),
         })
-            .then(() => setJSONUploading(false))
-            .catch(err => { console.log(err); setJSONUploading(false) })
+            .then((resp) => {
+                setJSONUploading(false);
+
+                if (!resp.ok) {
+                    console.log("Upload failed:", resp);
+                    setUploadStatus("Upload failed, see console")
+                }
+                else if (resp.status == 200) {
+                    setUploadStatus("Info.json uploaded")
+                } else if (resp.status == 202) {
+                    setUploadStatus("Site deploy started")
+                }
+            })
+            .catch(err => {
+                setJSONUploading(false);
+                console.log("Upload failed:", err);
+                setUploadStatus("Upload failed, see console")
+            })
     }
 
     const imageMatches = (image, query) => 
@@ -177,11 +197,12 @@ export default function Upload({ albums }) {
                 <LoadingButton
                     variant='contained'
                     onClick={() => uploadInfoJSON(images, album, slug, description, coverPhoto)}
-                    disabled={images.length === 0 || !coverPhoto || coverPhoto.length === 0}
+                    disabled={images.length === 0 || !coverPhoto || coverPhoto.length === 0 || uploadButtonClicked}
                     loading={jsonUploading}
                 >
                     Create info.json
                 </LoadingButton>
+                <Typography variant="body" sx={{ ml: "1rem" }}>{uploadStatus}</Typography>
                 <TextField
                     variant='standard'
                     InputProps={{
