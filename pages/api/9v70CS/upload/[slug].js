@@ -1,6 +1,7 @@
 import { v2 as cloudinary } from 'cloudinary'
 import { Readable } from 'stream';
 
+// Based on https://github.com/cloudinary/cloudinary_npm/issues/130#issuecomment-865314280
 function uploadStringAsync(str, album_name) {
     return new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
@@ -16,7 +17,7 @@ function uploadStringAsync(str, album_name) {
                     return reject(error)
                 }
 
-                console.log("SUCCESS!", result)
+                console.log("Uploaded info.json:", str)
                 resolve(result)
             }
         )
@@ -25,7 +26,6 @@ function uploadStringAsync(str, album_name) {
 }
 
 export default async function uploadInfoJSON(req, res) {
-    console.log("enter upload info.json")
     if (req.method !== 'POST') {
         res.status(405).send({ message: 'Only POST requests allowed' })
         return
@@ -40,10 +40,8 @@ export default async function uploadInfoJSON(req, res) {
 
     const { slug } = req.query;
     const jsonString = JSON.stringify(req.body, null, 2)
-    console.log("JSON=", jsonString)
 
     await uploadStringAsync(jsonString, slug)
-    console.log("upload complete")
 
     res.status(200).end()
 };
