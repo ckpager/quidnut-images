@@ -1,6 +1,29 @@
 import { v2 as cloudinary } from 'cloudinary'
 import { Readable } from 'stream';
 
+function uploadStringAsync(str, album_name) {
+    return new Promise((resolve, reject) => {
+        cloudinary.uploader.upload_stream(
+            {
+                public_id: 'info.json',
+                resource_type: 'raw',
+                folder: `albums/${album_name}`
+            },
+
+            function onEnd(error, result) {
+                if (error) {
+                    console.log("ERROR:", error, result);
+                    return reject(error)
+                }
+
+                console.log("SUCCESS!", result)
+                resolve(result)
+            }
+        )
+            .end(str)
+    })
+}
+
 export default async function uploadInfoJSON(req, res) {
     console.log("enter upload info.json")
     if (req.method !== 'POST') {
@@ -16,24 +39,11 @@ export default async function uploadInfoJSON(req, res) {
     })
 
     const { slug } = req.query;
-    var upload_stream = cloudinary.uploader.upload_stream(
-        {
-            public_id: 'info.json',
-            folder: `albums/${slug}`,
-            resource_type: 'raw'
-        },
-        (error, result) => {
-            if (error) {
-                console.log("ERROR:", error, result);
-            } else {
-                console.log("SUCCESS!")
-            }
-        }
-    )
-    
-    var jsonString = JSON.stringify(req.body, null, 2)
+    const jsonString = JSON.stringify(req.body, null, 2)
     console.log("JSON=", jsonString)
-    Readable.from(jsonString).pipe(upload_stream)
+
+    await uploadStringAsync(jsonString, slug)
+    console.log("upload complete")
 
     res.status(200).end()
 };
