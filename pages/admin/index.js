@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
+import { useSearchParams } from 'next/navigation'
+
 import UploadThumb from '/components/UploadThumb';
 import { normalizedCompare } from 'src/utils';
 
@@ -20,6 +22,9 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import SearchIcon from '@mui/icons-material/Search';
 
 export default function Upload({ albums }) {
+    const searchParams = useSearchParams()
+    const token = searchParams.get('token')
+
     const [images, setImages] = useState([]);
     const addImage = (image) => {
         setImages((orig) => {
@@ -92,7 +97,7 @@ export default function Upload({ albums }) {
         setJSONUploading(true)
         setUploadButtonClicked(true)
 
-        fetch(`/api/9v70CS/upload/${slug}`, {
+        fetch(`/api/upload/${slug}?token=${token}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -132,7 +137,6 @@ export default function Upload({ albums }) {
             </Head>
 
             <Box sx={{ my: 8 }}>
-
                 <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
                     <Grid item xs={4} sm={4} md={4}>
                         <TextField

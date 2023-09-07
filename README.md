@@ -24,7 +24,7 @@
     cd quidnut-images
     npm install
     ```
-1. Copy `.env.template` into `.env.local` and populate it with your Cloudinary secrets. However, leave `BUILD_HOOK` *unset* in `.env.local`.
+1. Copy `.env.template` into `.env.local` and populate it with your Cloudinary secrets. Also, create a 10–20 character auth token. However, leave `BUILD_HOOK` *unset* in `.env.local`.
 
 1. Run the server
     ```
