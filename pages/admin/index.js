@@ -21,6 +21,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 
 import SearchIcon from '@mui/icons-material/Search';
 
+import { CldUploadWidget } from 'next-cloudinary';
+
 export default function Upload({ albums }) {
     const searchParams = useSearchParams()
     const token = searchParams.get('token')
@@ -59,30 +61,6 @@ export default function Upload({ albums }) {
     const [coverPhoto, setCoverPhoto] = useState("");
     const [isPublicAlbum, setIsPublicAlbum] = useState(true);
     const [searchFilter, setSearchFilter] = useState("");
-
-    const cloudinaryRef = useRef();
-    const widgetRef = useRef();
-
-    useEffect(() => {
-        cloudinaryRef.current = window.cloudinary;
-        widgetRef.current = cloudinaryRef.current.createUploadWidget({
-            sources: ['local'],
-            cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-            uploadPreset: "ml_default",
-        }, (error, result) => {
-            if (!error && result) {
-                if (result.event === "success") {
-                    console.log("***Add image", result.info)
-                    addImage(result.info);
-                }
-            }
-        })
-    }, [])
-
-    const openUploader = (upload_folder) => {
-        widgetRef.current.update({ folder: `albums/${upload_folder}` })
-        widgetRef.current.open()
-    }
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
         var captions = Object.fromEntries(images.map((i) => [i.sortable_name, i.caption]))
@@ -131,8 +109,6 @@ export default function Upload({ albums }) {
     return (
         <Container maxWidth="md">
             <Head>
-                <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript">  
-                </script> 
                 <title>Upload: Quidnut Photos</title>
             </Head>
 
@@ -186,13 +162,35 @@ export default function Upload({ albums }) {
                     </Grid>
 
                 </Grid>
-                <Button
-                    variant='contained'
-                    onClick={() => openUploader(slug)}
-                    disabled={album === "" || slug === ""}
+                <CldUploadWidget
+                    uploadPreset="ml_default"
+                    options={{
+                        sources: ['local'],
+                        folder: `albums/${slug}`
+                    }}
+                    onUpload={(result, widget) => {
+                        if (result.event === "success") {
+                            console.log("***Add image", result.info)
+                            addImage(result.info);
+                        }
+                    }}
                 >
-                    Upload images
-                </Button>
+                    {({ open }) => {
+                        function handleOnClick(e) {
+                            e.preventDefault();
+                            open();
+                        }
+                        return (
+                            <Button
+                                variant='contained'
+                                onClick={handleOnClick}
+                                disabled={album === "" || slug === ""}
+                            >
+                                Upload images
+                            </Button>
+                        );
+                    }}
+                </CldUploadWidget>
 
             </Box>
 
