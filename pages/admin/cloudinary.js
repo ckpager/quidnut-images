@@ -1,8 +1,8 @@
 import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -12,9 +12,12 @@ export default function Cloudinary({ albums }) {
     const [deletedFolders, setDeletedFolders] = useState([])
     const [deleting, setDeleting] = useState(false)
 
+    const searchParams = useSearchParams()
+    const token = searchParams.get('token')
+
     const deleteTestFolders = () => {
         setDeleting(true);
-        fetch(`/api/ada42d512aff714fcf996b299dc2c516/delete_test_folders`)
+        fetch(`/api/delete_test_folders?token=${token}`)
             .then((resp) => resp.json())
             .then((data) => { setDeletedFolders(data.deleted); setDeleting(false); })
             .catch(err => { console.log(err); setDeleting(false); })
