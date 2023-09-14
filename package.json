@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3011",
-    "build": "next build",
+    "build": "next build  || { cat /opt/buildhome/.npm/_logs/* ; sleep 30 ; false; }",
     "start": "next start -p 3010",
     "lint": "next lint",
     "post-update": "echo \"codesandbox preview only, need an update\" && yarn upgrade --latest"
