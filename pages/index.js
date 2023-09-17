@@ -48,6 +48,10 @@ export default function Index({ albums }) {
           </ImageList>
         </Box>
       </Container>
+      <div style={{ display: "none" }}>
+        version 2
+      </div>
+
     </>
   );
 }
