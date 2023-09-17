@@ -1,10 +1,10 @@
-import { v2 as cloudinary } from 'cloudinary'
+import cloudinary from '/src/cloudinary'
 import { Readable } from 'stream';
 
 // Based on https://github.com/cloudinary/cloudinary_npm/issues/130#issuecomment-865314280
 function uploadStringAsync(str, album_name) {
     return new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
+        cloudinary.v2.uploader.upload_stream(
             {
                 public_id: 'info.json',
                 resource_type: 'raw',
@@ -30,13 +30,6 @@ export default async function uploadInfoJSON(req, res) {
         res.status(405).send({ message: 'Only POST requests allowed' })
         return
     }
-
-    cloudinary.config({
-        cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-        api_key: process.env.CLOUDINARY_KEY,
-        api_secret: process.env.CLOUDINARY_SECRET,
-        secure: true
-    })
 
     const { slug } = req.query;
     const jsonString = JSON.stringify(req.body, null, 2)

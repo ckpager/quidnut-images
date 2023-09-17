@@ -1,4 +1,4 @@
-import { v2 as cloudinary } from 'cloudinary'
+import { v2 as cloudinary } from '/src/cloudinary'
 
 function deleteAllWithPrefix(prefix) {
     return new Promise(async (resolve, reject) => {
@@ -7,7 +7,7 @@ function deleteAllWithPrefix(prefix) {
 
         for (const type of types) {
             promises.push(
-                cloudinary.api.delete_resources_by_prefix(prefix, { resource_type: type })
+                cloudinary.v2.api.delete_resources_by_prefix(prefix, { resource_type: type })
                     .then(res => console.log("delete resources success:", res))
                     .catch(err => console.log("delete resources error:", err))
             )
@@ -26,23 +26,16 @@ export default async function deleteTestFolders(req, res) {
         return
     }
 
-    cloudinary.config({
-        cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-        api_key: process.env.CLOUDINARY_KEY,
-        api_secret: process.env.CLOUDINARY_SECRET,
-        secure: true
-    })
-
     await deleteAllWithPrefix("albums/test")
 
-    let folders = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+    let folders = await cloudinary.v2.api.sub_folders('albums').then(resp => resp.folders)
     var folders_to_delete = folders.filter((f) => f.name.startsWith('test'))
 
     console.log("folders to delete: ", folders_to_delete)
 
     for (const folder of folders_to_delete) {
         // Once all the folder's contents are gone, then delete the folder itself
-        cloudinary.api
+        cloudinary.v2.api
             .delete_folder(folder.path, { skip_backup: true })
             .then(folder_result => console.log(folder_result))
             .catch(err => console.log("ERROR: ", err))

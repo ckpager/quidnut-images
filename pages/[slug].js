@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useReducer } from 'react';
-import { v2 as cloudinary } from 'cloudinary'
+import cloudinary from '/src/cloudinary'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
 
@@ -134,14 +134,7 @@ export default function Album({ info, images }) {
 }
 
 export async function getStaticPaths() {
-	cloudinary.config({
-		cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-		api_key: process.env.CLOUDINARY_KEY,
-		api_secret: process.env.CLOUDINARY_SECRET,
-		secure: true
-	})
-
-	let folders = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+	let folders = await cloudinary.v2.api.sub_folders('albums').then(resp => resp.folders)
 
 	const paths = folders.map(folder => { return { params: { slug: folder.name } } })
 	console.log(paths)
@@ -154,7 +147,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
 	// 1a. Fetch all images
-	let fetchedImages = await cloudinary.search
+	let fetchedImages = await cloudinary.v2.search
 		.expression(`type=upload AND folder=albums/${params.slug.toLowerCase()} AND resource_type=image`)
 		.sort_by('filename', 'asc')
 		.max_results(500)
@@ -167,7 +160,7 @@ export async function getStaticProps({ params }) {
 	// 2. Fetch info.json
 	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
 	console.log(expr)
-	let info_url = await cloudinary.search
+	let info_url = await cloudinary.v2.search
 		.expression(expr)
 		.max_results(1)
 		.execute()
@@ -181,7 +174,7 @@ export async function getStaticProps({ params }) {
 	const breakpoints = [96, 192, 320, 480, 640, 800, 1200, 1600];
 
 	const cloudinaryLink = (public_id, width, height) => 
-		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
+		cloudinary.v2.url(public_id, { height: height, width: width, crop: "fill" })
 
 	const images = fetchedImages.map((img) => {
 		const maxWidth = 2200;

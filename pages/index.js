@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { v2 as cloudinary } from 'cloudinary'
+import cloudinary from '/src/cloudinary'
 import Head from 'next/head'
 
 import Link from '/src/Link';
@@ -53,22 +53,14 @@ export default function Index({ albums }) {
 }
 
 export async function getStaticProps({ params }) {
-  // Maybe needed, maybe not?
-  cloudinary.config({
-    cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_KEY,
-    api_secret: process.env.CLOUDINARY_SECRET,
-    secure: true
-  })
-
   var albums = []
-  let folders = await cloudinary.api.sub_folders('albums').then(resp => resp.folders)
+  let folders = await cloudinary.v2.api.sub_folders('albums').then(resp => resp.folders)
   console.log("Building index for :", folders)
 
   for (const folder of folders) {
     // Fetch info.json
     const expr = `public_id=${folder.path}/info.json`
-    let info_url = await cloudinary.search
+    let info_url = await cloudinary.v2.search
       .expression(expr)
       .max_results(1)
       .execute()
@@ -90,7 +82,7 @@ export async function getStaticProps({ params }) {
         albums.push({
           "display_name": info.display_name,
           "slug": folder.name,
-          "cover_photo_url": cloudinary.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
+          "cover_photo_url": cloudinary.v2.url(photo_public_id, { aspect_ratio: 4 / 3, width: 248, crop: "fill" })
         })
       }
     }
