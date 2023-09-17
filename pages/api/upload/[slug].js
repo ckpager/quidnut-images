@@ -4,7 +4,7 @@ import { Readable } from 'stream';
 // Based on https://github.com/cloudinary/cloudinary_npm/issues/130#issuecomment-865314280
 function uploadStringAsync(str, album_name) {
     return new Promise((resolve, reject) => {
-        cloudinary.v2.uploader.upload_stream(
+        cloudinary.uploader.upload_stream(
             {
                 public_id: 'info.json',
                 resource_type: 'raw',
