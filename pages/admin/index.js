@@ -165,9 +165,9 @@ export default function Upload({ albums }) {
                 <CldUploadWidget
                     uploadPreset="ml_default"
                     options={{
-                        sources: ['local'],
-                        folder: `albums/${slug}`
+                        sources: ['local']
                     }}
+                    onOpen={(widget) => widget.update({ folder: `albums/${slug}` })}
                     onUpload={(result, widget) => {
                         if (result.event === "success") {
                             console.log("***Add image", result.info)
