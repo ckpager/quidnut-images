@@ -5,9 +5,10 @@ import { groupBy } from './utils'
 
 const kMAX_RESULTS = 500
 const kCACHE_KEY = 'albums'
+const kTTL = 30 // seconds
 
 export default async function getAlbums() {
-    var cache = new Cache({ ttl: 30 })
+    var cache = new Cache({ ttl: kTTL })
     var cached_value = cache.get(kCACHE_KEY)
     var albums = {}
 
