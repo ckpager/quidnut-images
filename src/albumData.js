@@ -1,17 +1,17 @@
 import cloudinary from "./cloudinary"
-import Cache from 'sync-disk-cache'
+import Cache from 'ttl-file-cache'
 import path from 'path'
 import { groupBy } from './utils'
 
 const kMAX_RESULTS = 500
-const kCACHE_NAME = 'quidnut-images'
 const kCACHE_KEY = 'albums'
 
 export default async function getAlbums() {
-    var cache = new Cache(kCACHE_NAME)
+    var cache = new Cache({ ttl: 30 })
+    var cached_value = cache.get(kCACHE_KEY)
     var albums = {}
 
-    if (!cache.has(kCACHE_KEY)) {
+    if (!cached_value) {
         console.log("&&&& Fetching album data")
         let album_info = await getAllAlbumsInfo()
 
@@ -29,7 +29,7 @@ export default async function getAlbums() {
             res = await cloudinary.search
                 .expression(search_query)
                 .next_cursor((res && res.next_cursor) || "")
-                .max_results(10)
+                .max_results(kMAX_RESULTS)
                 .execute()
 
             for (const image of res.resources) {
@@ -59,13 +59,13 @@ export default async function getAlbums() {
             }
         })
 
-        console.log("Caching albums")
-        cache.set(kCACHE_KEY, JSON.stringify(albums))
-        console.log("====", cache.get(kCACHE_KEY))
+        console.log("==== Caching albums")
+        cache.set(kCACHE_KEY, albums)
+        // console.log("====", cache.get(kCACHE_KEY).parse())
     } else {
         console.log("==== Returning cached album data")
-        console.log(cache.get(kCACHE_KEY))
-        albums = JSON.parse(cache.get(kCACHE_KEY).value)
+        // console.log(cache.get(kCACHE_KEY))
+        albums = cached_value.parse()
     }
 
     return albums
