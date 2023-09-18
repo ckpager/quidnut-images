@@ -50,7 +50,7 @@ export default function Index({ albums }) {
                 </Box>
             </Container>
             <div style={{ display: "none" }}>
-                version 2
+                version 3
             </div>
 
         </>
