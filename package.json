@@ -27,11 +27,14 @@
     "react-dom": "latest",
     "react-photo-album": "^2.2.2",
     "sass": "^1.62.1",
+    "ttl-file-cache": "^1.0.5",
     "yet-another-react-lightbox": "^3.8.2"
   },
   "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^4.2.0",
     "eslint": "latest",
     "eslint-config-next": "^12.0.4",
-    "eslint-plugin-react-hooks": "^4.6.0"
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.0.3"
   }
 }

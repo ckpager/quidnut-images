@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useReducer } from 'react';
 import cloudinary from '/src/cloudinary'
+import getAlbums from '/src/albumData'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
 
@@ -134,11 +135,10 @@ export default function Album({ info, images }) {
 }
 
 export async function getStaticPaths() {
-	let folders = await cloudinary.v2.api.sub_folders('albums').then(resp => resp.folders)
+	const albums = await getAlbums()
 
-	const paths = folders.map(folder => { return { params: { slug: folder.name } } })
-	console.log(paths)
-	
+	var paths = Object.keys(albums).map((slug) => ({ params: { slug: slug } }))
+
 	return {
 		paths: paths,
 		fallback: false // Other routes should 404
@@ -146,37 +146,17 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-	// 1a. Fetch all images
-	let fetchedImages = await cloudinary.v2.search
-		.expression(`type=upload AND folder=albums/${params.slug.toLowerCase()} AND resource_type=image`)
-		.sort_by('filename', 'asc')
-		.max_results(500)
-		.execute()
-		.then(resp => resp.resources)
+	const albums = await getAlbums()
 
-	// console.log(`images fetched: ${fetchedImages.length}`);
-	
+	const slug = params.slug
+	const album = albums[slug]
 
-	// 2. Fetch info.json
-	const expr = `public_id=albums/${params.slug.toLowerCase()}/info.json`
-	console.log(expr)
-	let info_url = await cloudinary.v2.search
-		.expression(expr)
-		.max_results(1)
-		.execute()
-		.then(resp => resp.resources[0].secure_url)  
-
-	// console.log(`JSON ${info_url}`)
-
-	let info = await fetch(info_url).then(resp => resp.json())
-
-	// 3. Create photo gallery array with srcSet for responsive URLs
 	const breakpoints = [96, 192, 320, 480, 640, 800, 1200, 1600];
 
 	const cloudinaryLink = (public_id, width, height) => 
-		cloudinary.v2.url(public_id, { height: height, width: width, crop: "fill" })
+		cloudinary.url(public_id, { height: height, width: width, crop: "fill" })
 
-	const images = fetchedImages.map((img) => {
+	const images = album.images.map((img) => {
 		const maxWidth = 2200;
 		const primary_height = Math.round((img.height / img.width) * maxWidth);
 
@@ -184,23 +164,21 @@ export async function getStaticProps({ params }) {
 			src: cloudinaryLink(img.public_id, maxWidth, primary_height),
 			width: img.width,
 			height: img.height,
-			title: (info.captions && info.captions[img.filename.toLowerCase()]) ?? "",
+			title: (album.info.captions && album.info.captions[img.filename.toLowerCase()]) ?? "",
 			srcSet: breakpoints.map((breakpoint) => {
 				const height = Math.round((img.height / img.width) * breakpoint);
-				const dict = {
+				return {
 					src: cloudinaryLink(img.public_id, breakpoint, height),
 					width: breakpoint,
 					height,
 				}
-				return dict
 			}),
 		}
 	});
-	// console.log("Processed images:", JSON.stringify(images, undefined, 4));
 
 	return {
 		props: {
-			info: info,
+			info: album.info,
 			images: images
 		}
 	}

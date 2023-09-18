@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Head from 'next/head'
 import { useSearchParams } from 'next/navigation'
+import path from 'path'
 
 import UploadThumb from '/components/UploadThumb';
 import { normalizedCompare } from 'src/utils';
@@ -29,11 +30,12 @@ export default function Upload({ albums }) {
 
     const [images, setImages] = useState([]);
     const addImage = (image) => {
+        const public_id_base = path.basename(image.public_id)
         setImages((orig) => {
             var out = [...orig]
             let item = {
-                name: image.original_filename,
-                sortable_name: image.original_filename.toLowerCase(),
+                name: public_id_base,
+                sortable_name: public_id_base.toLowerCase(),
                 public_id: image.public_id,
                 caption: (image.image_metadata && (
                     image.image_metadata["Caption-Abstract"] ||
@@ -165,9 +167,9 @@ export default function Upload({ albums }) {
                 <CldUploadWidget
                     uploadPreset="ml_default"
                     options={{
-                        sources: ['local'],
-                        folder: `albums/${slug}`
+                        sources: ['local']
                     }}
+                    onOpen={(widget) => widget.update({ folder: `albums/${slug}` })}
                     onUpload={(result, widget) => {
                         if (result.event === "success") {
                             console.log("***Add image", result.info)
