@@ -13,15 +13,12 @@ export default async function getAlbums() {
     var albums = {}
 
     if (!cached_value) {
-        console.log("&&&& Fetching album data")
         let album_info = await getAllAlbumsInfo()
 
         // Only consider folders containing an info.plist
         const folders = Object.keys(album_info).map((f) => `folder=albums/${f}/*`)
         const folders_or = folders.join(" OR ")
         const search_query = `type=upload AND (${folders_or}) AND resource_type=image`
-
-        console.log("*** Searching:", search_query)
 
         var all_images = [];
         var res = undefined;
@@ -39,17 +36,11 @@ export default async function getAlbums() {
                 // }
             }
             // all_images.push(...res.resources)
-            console.log("****", res.resources)
         } while (res && res.next_cursor);
 
-        // console.log("++++", all_images)
         let grouped_images = groupBy(all_images, "folder")
-        // console.log(grouped_images)
 
         Object.entries(grouped_images).forEach(async ([folder, images]) => {
-            console.log("The key: ", folder)
-            console.log("The value: ", images)
-        
             let sorted_images = images.sort((a, b) => a.filename.localeCompare(b.filename))
 
             let album_slug = path.basename(folder)
@@ -60,12 +51,8 @@ export default async function getAlbums() {
             }
         })
 
-        console.log("==== Caching albums")
         cache.set(kCACHE_KEY, albums)
-        // console.log("====", cache.get(kCACHE_KEY).parse())
     } else {
-        console.log("==== Returning cached album data")
-        // console.log(cache.get(kCACHE_KEY))
         albums = cached_value.parse()
     }
 
@@ -79,11 +66,9 @@ export async function getAllAlbumsInfo() {
         .max_results(kMAX_RESULTS)
         .execute()
         .then(resp => resp.resources)
-    console.log("info_files:", info_files)
 
     var out_info = {}
     for (const item of info_files) {
-        console.log(item.secure_url)
         let info = await fetch(item.secure_url).then(res => res.json())
         out_info[path.basename(item.folder)] = info
     }

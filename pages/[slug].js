@@ -136,12 +136,9 @@ export default function Album({ info, images }) {
 
 export async function getStaticPaths() {
 	const albums = await getAlbums()
-	console.log("### albums:", albums)
 
 	var paths = Object.keys(albums).map((slug) => ({ params: { slug: slug } }))
 
-	console.log(paths)
-	
 	return {
 		paths: paths,
 		fallback: false // Other routes should 404

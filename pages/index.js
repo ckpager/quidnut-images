@@ -58,11 +58,7 @@ export default function Index({ albums }) {
 }
 
 export async function getStaticProps({ params }) {
-    console.log("*** [slug] getStaticProps: ")
-
-  
     const albums = await getAlbums()
-    console.log("### albums:", albums)
     var albumsProp = []
 
     for (const [slug, album] of Object.entries(albums)) {
