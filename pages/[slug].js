@@ -5,7 +5,6 @@ import { useRouter } from 'next/router'
 import Head from 'next/head'
 
 import Link from '/src/Link';
-// import QImage from '/components/QImage';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
