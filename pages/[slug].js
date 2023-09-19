@@ -88,7 +88,7 @@ export default function Album({ info, images }) {
 	return (
 		<>
 			<Head>
-				<title>{`${info.display_name} : Quidnut Photos`}</title>
+				<title>{`${info.display_name} : ${process.env.NEXT_PUBLIC_SITE_NAME}`}</title>
 			</Head>
 			<Container maxWidth="lg">
 				<Box sx={{ my: 8 }}>

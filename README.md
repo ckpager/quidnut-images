@@ -1,4 +1,4 @@
-# Quidnut Images
+# Simple Cloudinary Image Site
 
 ## Cloudinary setup
 
