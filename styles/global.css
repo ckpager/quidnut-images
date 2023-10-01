@@ -1,4 +1,4 @@
-.yarl__slide_current .yarl__slide_captions_container {
+.yarl__slide .yarl__slide_captions_container {
     background: transparent;
     padding: 6px;
     line-height: 1.0;
@@ -7,10 +7,12 @@
     background: linear-gradient(to top, rgba(0, 0, 0, 0.70), transparent);
     text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
 }
+
 .yarl__toolbar .yarl__icon {
-    height: var(--yarl__icon_size,25px);
-    width: var(--yarl__icon_size,25px);
+    height: var(--yarl__icon_size, 25px);
+    width: var(--yarl__icon_size, 25px);
 }
+
 .yarl__container .yarl__toolbar {
     flex-direction: column-reverse;
     padding: 0;
