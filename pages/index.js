@@ -28,7 +28,7 @@ export default function Index({ albums }) {
     return (
         <>
             <Head>
-                <title>Quidnut Photos</title>
+                <title>{process.env.NEXT_PUBLIC_SITE_NAME}</title>
             </Head>
             <Container maxWidth="lg">
                 <Box sx={{ my: 5 }}>
