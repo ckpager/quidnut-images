@@ -28,28 +28,44 @@ export default function Upload({ albums }) {
     const searchParams = useSearchParams()
     const token = searchParams.get('token')
 
+    const extractCaption = (meta) => {
+        if (!meta) return "";
+        const keys = [
+            "Caption-Abstract",
+            "Description",
+            "ImageDescription",
+            "Headline",
+            "ObjectName",
+            "UserComment",
+        ];
+        for (const key of keys) {
+            const val = typeof meta[key] === "string" ? meta[key].trim() : "";
+            if (val) return val;
+        }
+        return "";
+    };
+
     const [images, setImages] = useState([]);
     const addImage = (image) => {
         const public_id_base = path.basename(image.public_id)
+        const extractedCaption = extractCaption(image.image_metadata || image.media_metadata)
         setImages((orig) => {
-            var out = [...orig]
-            let item = {
+            const existingIdx = orig.findIndex((i) => i.public_id === image.public_id)
+            const existing = existingIdx >= 0 ? orig[existingIdx] : null
+            const item = {
                 name: public_id_base,
                 sortable_name: public_id_base.toLowerCase(),
                 public_id: image.public_id,
-                caption: (image.image_metadata && (
-                    image.image_metadata["Caption-Abstract"] ||
-                    image.image_metadata.Description ||
-                    image.image_metadata.ImageDescription
-                )) || ""
+                secure_url: image.secure_url || (existing && existing.secure_url) || "",
+                caption: extractedCaption || (existing && existing.caption) || ""
             }
 
-            if (!orig.includes(item)) {
-                out = [...orig, item].sort((a, b) =>
-                    normalizedCompare(a.sortable_name, b.sortable_name))
-            }
-            
-            return out
+            const next = existingIdx >= 0
+                ? orig.map((i, idx) => (idx === existingIdx ? item : i))
+                : [...orig, item]
+
+            return next.sort((a, b) =>
+                normalizedCompare(a.sortable_name, b.sortable_name))
         })
     }
 
@@ -66,12 +82,16 @@ export default function Upload({ albums }) {
 
     const uploadInfoJSON = (images, album, slug, description, coverPhoto) => {
         var captions = Object.fromEntries(images.map((i) => [i.sortable_name, i.caption]))
+        var imageSources = Object.fromEntries(
+            images.map((i) => [i.sortable_name, { public_id: i.public_id, secure_url: i.secure_url || "" }])
+        )
         var info = {
             'display_name': album,
             'description': description,
             'cover_photo': coverPhoto,
             'captions': captions,
-            'is_public_album': isPublicAlbum
+            'is_public_album': isPublicAlbum,
+            '_image_sources': imageSources
         }
 
         setJSONUploading(true)
