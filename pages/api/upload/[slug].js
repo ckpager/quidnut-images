@@ -45,7 +45,6 @@ async function fetchMissingCaption(key, source) {
         try {
             const res = await cloudinary.api.resource(source.public_id, {
                 image_metadata: true,
-                media_metadata: true,
             });
             const caption = extractFromCloudinaryMeta(res.image_metadata || res.media_metadata);
             if (caption) return caption;

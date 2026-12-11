@@ -131,7 +131,7 @@ export default function Upload({ albums }) {
     return (
         <Container maxWidth="md">
             <Head>
-                <title>Upload: {process.env.NEXT_PUBLIC_SITE_NAME}</title>
+                <title>Upload: {(process.env.NEXT_PUBLIC_SITE_NAME || "Quidnut Photos")}</title>
             </Head>
 
             <Box sx={{ my: 8 }}>
